@@ -1,0 +1,112 @@
+/* Each slide lives in its own shadow tree. Scale the canvas, never the type. */
+*{box-sizing:border-box}
+section{
+  width:1440px;height:760px;padding:41px 64px 36px;
+  background:var(--card);color:var(--ink);font:400 29px/1.34 var(--sans);
+  --wash:color-mix(in srgb,var(--data-teal) 8%,var(--card));
+  --leaf:color-mix(in srgb,var(--data-teal) 39%,var(--card));
+  --stripes:repeating-linear-gradient(135deg,var(--line) 0 5px,var(--pale) 5px 12px)
+}
+p,h2,h3{margin:0}
+header,.tag{font:700 21px/1.2 var(--sans);color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+header{display:flex;align-items:center;gap:22px}
+.route{display:flex;align-items:center;justify-content:space-between;width:136px;background:linear-gradient(var(--edge),var(--edge)) center/100% 2px no-repeat}
+.route i{display:block;width:13px;height:13px;border:2px solid var(--edge);border-radius:50%;background:var(--card)}
+.route .here{border-color:var(--data-teal);background:var(--data-teal);box-shadow:0 0 0 5px var(--wash)}
+.counter{margin-left:auto;color:var(--mid);font-variant-numeric:tabular-nums}
+h2{font:540 68px/1.08 var(--serif);margin:25px 0 8px;letter-spacing:-.022em}
+.lead{font-size:31px;color:var(--mid);margin-bottom:21px}
+.lead b{color:var(--ink)}
+svg{display:block;fill:var(--ink);font:650 26px/1 var(--sans)}
+.math{font:500 43px/1.2 var(--serif)}
+.nowrap{white-space:nowrap}
+sub,sup{font-size:.63em;line-height:0}
+button{
+  font:630 26px/1.25 var(--sans);cursor:pointer;
+  padding:13px 23px;border:2px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink)
+}
+button:hover{border-color:var(--accent);background:var(--pale)}
+button:focus-visible{outline:4px solid var(--hot);outline-offset:4px}
+button[aria-pressed=true]{border-color:var(--data-teal);background:var(--data-teal);color:var(--card)}
+.choices{display:flex;align-items:center;gap:19px;font-size:25px;color:var(--mid)}
+aside,.promise{background:var(--wash);border-radius:23px;padding:35px}
+aside{display:flex;flex-direction:column;justify-content:center}
+aside .tag,.promise .tag{color:var(--data-teal)}
+.plan,.theorem,.argument,.experiment,.conclusion{display:grid;gap:40px;align-items:stretch}
+.plan{grid-template-columns:930px 1fr;height:385px;margin:16px 0 25px}
+.street{width:100%;align-self:center}
+.wall{fill:var(--pale)}
+.roof{fill:var(--edge)}
+.number{fill:var(--card)}
+.home.active .wall{fill:var(--leaf)}
+.home.active .roof,.home.active .number{fill:var(--data-teal)}
+.home.active text{fill:var(--card)}
+.span{color:var(--mid);fill:currentColor}
+.span.active{color:var(--data-teal)}
+.span.active circle{fill:currentColor}
+.span.active path{stroke-width:11px}
+.plan aside{padding:28px}
+.score{font:530 105px/1 var(--serif);margin:21px 0 8px;color:var(--data-teal)}
+.score b{font-weight:550}
+.score span{font-size:48px;color:var(--mid)}
+#choice{font-size:31px;font-weight:700}
+#explanation{font-size:26px;margin-top:10px;color:var(--mid)}
+.compare{margin-left:auto;color:var(--accent);border-color:var(--accent)}
+.arrow{font-size:34px}
+
+.theorem,.argument,.conclusion{height:460px;margin-top:36px}
+.theorem{grid-template-columns:1.4fr 1fr}
+.assumptions{display:flex;flex-direction:column;justify-content:space-evenly}
+.axiom{display:flex;gap:23px;align-items:baseline;padding:15px 0}
+.axiom+.axiom{border-top:2px solid var(--line)}
+.axiom b,.proofLines b{font-size:23px;color:var(--data-teal);letter-spacing:.04em}
+h3{font:580 40px/1.16 var(--serif)}
+.axiom p,.promise p{color:var(--mid)}
+.axiom .math{margin-top:12px;color:var(--accent)}
+.promise{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.promise svg{width:335px}
+.share{font:570 76px/1 var(--serif);letter-spacing:-.02em;margin-top:-87px}
+.promise hr{width:80%;border:0;border-top:2px solid var(--line);margin:32px 0 26px}
+.promise p{font-size:26px;margin-top:12px}
+
+.argument{grid-template-columns:1.45fr 1fr}
+.proofLines{display:grid;grid-template-rows:repeat(4,1fr);gap:10px}
+.proofLines button{display:grid;grid-template-columns:50px 1fr;align-items:center;text-align:left;padding:6px 20px;border-color:transparent}
+.proofLines button:hover{border-color:var(--edge)}
+.proofLines button[aria-pressed=true]{background:var(--wash);border-color:var(--data-teal);color:var(--ink)}
+.proofLines b{grid-row:span 2;align-self:start;padding-top:4px}
+.proofLines span:first-of-type{font-size:24px;color:var(--mid)}
+.proofLines button[aria-pressed=true]~button:not([data-speaking]) .math{visibility:hidden}
+#equation{margin:26px 0 22px;font-size:44px}
+#reason{color:var(--mid);font-size:28px}
+
+.budgets{padding-top:10px;font-weight:600}
+.key{display:flex;align-items:center;gap:12px}
+.key::before{content:'';width:42px;height:24px;border-radius:4px;background:var(--data-teal)}
+.covered{margin-left:auto}
+.remaining::before,.track{background:var(--stripes)}
+.experiment{grid-template-columns:2fr 1fr;margin-top:38px;height:359px}
+#plot{display:flex;flex-direction:column;justify-content:space-evenly}
+.row{display:grid;grid-template-columns:118px 1fr 184px;gap:14px;align-items:center;font:560 26px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.row span:last-child{text-align:right}
+.track{height:37px;border-radius:6px;overflow:hidden}
+.track div{height:100%;background:var(--data-teal)}
+#percent{font:550 81px/1.2 var(--serif);letter-spacing:-.046em;margin:20px 0 10px}
+#takeaway{font-size:28px;color:var(--mid)}
+
+.conclusion{grid-template-columns:1.1fr 1fr}
+.conclusion>div{display:flex;flex-direction:column;justify-content:space-evenly;align-items:flex-start}
+.finite{font-size:47px}
+#derivation{color:var(--mid);font-size:30px}
+.final{font-size:52px;color:var(--data-teal)}
+.curve{padding:16px}
+.curve svg{width:100%}
+
+/* Spoken passages and the active step have independent visual states. */
+[data-speaking]{
+  outline:4px solid var(--hot);outline-offset:6px;
+  background:color-mix(in srgb,var(--marked) 15%,var(--card))
+}
+.span[data-speaking]{color:var(--hot);font-weight:800}
+.span[data-speaking] path{stroke-width:14px}

@@ -1,0 +1,134 @@
+
+/* Give the timer its own space next to the lesson title. */
+header .brand{flex:none;white-space:nowrap}
+header .utilities{flex:1 0 auto}
+header .modes{margin-left:auto}
+header{gap:clamp(9px,1.2vw,24px)}
+header #settings svg{width:21px;height:21px}
+@media(max-width:1460px){
+ header{padding-inline:18px;gap:14px}
+ header .modes button{padding-inline:10px}
+ header .utilities{gap:2px}
+ header .utilities button{padding-inline:8px}
+ header .utilities .paneTools button{padding-inline:6px}
+ header .brand{font-size:22px;gap:10px}
+}
+@media(max-width:1330px){
+ header #theme span,header #outline span{display:none}
+ header #outline{margin-left:2px;padding:8px}
+ header .paneTools i{display:none}
+}
+@media(max-width:1160px){
+ header .modes span{display:none}
+ header .modes button{padding:8px}
+ header .brand{font-size:20px;gap:7px}
+ header .brand img{width:28px}
+ header{gap:10px;padding-inline:12px}
+}
+@media(max-width:1015px){
+ header .paneTools span span{display:none}
+ header .utilities button{padding:7px}
+ header #keys,header #expand{display:none}
+}
+@media(max-width:853px){
+ header .brand div{display:none}
+ header .brand img{display:block}
+}
+@media(max-width:689px){
+ header .brand{display:none}
+ header{gap:6px;padding-inline:8px}
+ header .utilities{gap:0}
+ header .utilities button,header .modes button,header #outline{padding:6px}
+}
+@media(max-width:579px){
+ :root{--top:87px}
+ body:not(.presenting) header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:1fr 1fr;gap:0 8px;padding:2px 10px 4px}
+ header .brand{display:flex;min-width:0}
+ header .brand div{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ header .brand img{display:none}
+ header .utilities{grid-column:1/-1;justify-content:space-between;margin:0}
+ header .modes{padding:2px}
+ header .paneTools{margin-right:auto}
+ header .utilities button,header .modes button,header #outline{padding:6px 7px}
+ header .paneTools span span{display:inline}
+ header .paneTools button{padding-block:4px}
+ header #outline{margin:0}
+}
+@media(max-width:400px){
+ header .paneTools span span{display:none}
+ header .utilities button,header #outline{padding:6px}
+}
+@media(max-width:366px){
+ body:not(.presenting) header{padding-inline:6px}
+ header .brand div{display:none}
+ header .brand img{display:block}
+ header .utilities .paneTools button{padding-inline:5px}
+}
+@media(max-width:579px) and (max-height:510px) and (orientation:landscape){
+ :root{--top:45px}
+ body:not(.presenting) header{display:flex;gap:5px;padding:0 6px}
+ header .brand,.modes,#theme{display:none}
+ header .utilities{justify-content:flex-end}
+ header .paneTools span span{display:none}
+}
+.narrationText{max-height:clamp(54px,19dvh,186px);overflow:auto;scrollbar-width:thin;min-width:0}
+@media(max-height:510px){.narrationText{max-height:16dvh}}
+/* At high magnification allow wide math to scroll inside its line. */
+article .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}
+article p .katex{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto;overflow-y:hidden;padding-block:.16em;margin-block:-.16em;scrollbar-width:thin}
+@container(min-width:500px){
+ .byline .marginToggle span,.byline .myNotes span{display:inline}
+}
+/* Additional extensions get a scrollable strip without shifting pane controls. */
+#pluginBar:has(> [data-plugin]:not(:empty) ~ [data-plugin]:not(:empty) ~ [data-plugin]:not(:empty)){
+ max-width:clamp(245px,100vw - 1160px,410px);overflow-x:auto;scrollbar-width:thin
+}
+@media(max-width:800px){
+ #pluginBar:has(> [data-plugin]:not(:empty) ~ [data-plugin]:not(:empty) ~ [data-plugin]:not(:empty)){max-width:210px}
+}
+#settingsDialog{width:min(652px,calc(100vw - 24px));max-width:none;height:min(680px,92dvh);max-height:96dvh;overflow:hidden;padding:0;background:var(--chrome)}
+#settingsDialog[open]{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto}
+#settingsDialog .dialog-head{padding:21px 26px 10px;margin:0}
+#settingsDialog .dialog-head button{padding:8px}
+.settingsFind{margin:0 26px;display:flex;align-items:center;gap:10px;padding:0 13px;background:var(--paper);border:1px solid var(--line);border-radius:9px;color:var(--mid)}
+.settingsFind:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px var(--pale)}
+#settingsQuery{flex:1;min-width:0;padding:11px 0;outline:none;border:none;background:none;cursor:text;color:var(--ink)}
+#settingsQuery::placeholder{color:var(--mid)}
+#settingCategories{display:flex;gap:22px;border-bottom:1px solid var(--line);padding:7px 26px 0;overflow-x:auto}
+#settingCategories button{font-size:14px;line-height:1.5;padding:10px 1px;border-radius:0;border-bottom:3px solid transparent;color:var(--mid)}
+#settingCategories button:focus-visible{outline-offset:-3px}
+#settingCategories button:hover,#settingCategories button[aria-pressed=true]{background:none;color:var(--accent);border-color:var(--accent)}
+#settingsList{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 26px 12px;background:var(--card)}
+#settingsList .settingGroup{font:700 13px/1.4 var(--sans);color:var(--teal);margin:18px 0 1px;text-transform:uppercase;letter-spacing:.09em}
+.prefRow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0}
+.prefRow+.prefRow,.prefCommand+.prefCommand{border-top:1px solid var(--line)}
+.prefWords{min-width:0;overflow-wrap:anywhere}
+.prefRow label{font-size:15px;font-weight:650;cursor:pointer}
+.prefRow small{font:400 13px/1.4 var(--sans);color:var(--mid);margin-top:4px;display:block}
+.prefControls{display:flex;align-items:center;gap:6px;max-width:46%;flex:none}
+.prefControls input:not([type=checkbox]),.prefControls select{min-width:0;max-width:100%;background:var(--chrome);border:1px solid var(--line);border-radius:7px;padding:8px;font-size:14px;font-weight:550;line-height:1.25}
+.prefControls input{cursor:text}
+.prefControls input[type=number]{width:80px;text-align:center;font-variant-numeric:tabular-nums}
+.prefControls .unit{font-size:13px;color:var(--mid)}
+.prefControls [role=switch]{appearance:none;cursor:pointer;margin:0;background:var(--mid);padding:3px;width:38px;height:23px;border-radius:23px}
+.prefControls [role=switch]::after{content:'';display:block;height:17px;width:17px;background:var(--chrome);border-radius:50%}
+.prefControls [role=switch]:checked{background:var(--accent)}
+.prefControls [role=switch]:checked::after{transform:translateX(15px)}
+.prefCommand{font-size:14px;padding:12px 0;justify-content:space-between;width:100%;text-align:left;white-space:normal;border-radius:0}
+.prefCommand:hover{color:var(--accent)}
+#settingsStatus,.prefEmpty{font-size:13px;color:var(--mid)}
+#settingsStatus{border-top:1px solid var(--line);padding:12px 26px}
+@media(max-width:565px),(max-height:550px){
+ #settingsDialog .dialog-head{padding:8px 16px 5px}
+ #settingsDialog h2{font-size:24px}
+ #settingCategories{padding:3px 14px 0;gap:6px;justify-content:space-between}
+ #settingCategories button{padding:6px 0;font-size:clamp(12px,3.5vw,14px)}
+ .settingsFind{margin:0 14px}
+ #settingsQuery{font-size:14px;padding:8px 0}
+ #settingsList{padding:2px 14px 10px}
+ #settingsStatus{padding:8px 14px;font-size:12px}
+ .prefRow{padding:12px 0;gap:7px}
+ .prefRow:has(select){flex-direction:column;align-items:stretch}
+ .prefRow:has(select) .prefControls,.prefRow select{width:100%;max-width:100%}
+ .prefRow small{font-size:12px}
+}

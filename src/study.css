@@ -1,0 +1,117 @@
+/* Reading size affects only the article, including formulas and advanced tabs. */
+.prose{container-type:inline-size}
+article{--scale:var(--reading-scale,1);--body-size:clamp(18px,1.37vw,22px)}
+article p,article .equation{font-size:calc(var(--body-size) * var(--scale))}
+article [role=tabpanel] p{font-size:calc(18px * var(--scale))}
+article h1{font-size:calc(clamp(31px,2.7vw,47px) * min(1.35,var(--scale)));overflow-wrap:anywhere}
+article h3{font-size:calc(25px * min(1.5,var(--scale)));overflow-wrap:anywhere}
+article .katex{white-space:normal}
+article .katex-html{overflow-wrap:normal}
+article .equation .katex{white-space:nowrap}
+.byline{flex-wrap:wrap;gap:8px}
+.byline .deep{margin:0}
+.textTools,.sizeTools{display:flex;align-items:center}
+.textTools{margin-left:auto;gap:8px}
+.sizeTools{border-radius:8px;border:1px solid var(--line);background:var(--chrome);padding:2px}
+.sizeTools button,.myNotes{border-radius:5px;min-height:26px;padding:4px 6px;gap:4px;color:var(--ink);font-size:13px}
+.sizeTools .sizeDown{font-size:12px}
+.sizeTools .sizeReset{font-size:12px;font-weight:550;font-variant-numeric:tabular-nums;color:var(--mid);min-width:44px}
+.sizeTools .sizeUp{font-size:15px}
+.byline .myNotes{color:var(--teal);padding:6px}
+.byline .myNotes span{color:inherit;font-weight:650;display:inline}
+.myNotes b{font-size:11px;background:var(--teal);color:var(--paper);padding:1px 4px;border-radius:6px}
+article .cue{user-select:text;-webkit-user-select:text}
+@media(max-width:800px){article h1{font-size:calc(30px * min(1.35,var(--scale)))}}
+@container(max-width:590px){
+  .byline .myNotes span{display:none}
+  .textTools,.byline{gap:5px}
+  .byline strong{font-size:11px;letter-spacing:.09em}
+}
+@container(max-width:480px){
+  .byline strong{flex-basis:100%}
+  .textTools{margin-left:0}
+  .byline .deep{margin-left:auto}
+  .byline .myNotes span{display:inline}
+  article{padding:20px 18px 36px}
+}
+@container(max-width:365px){
+  .byline .myNotes span{display:none}
+  article{padding-inline:13px}
+  .byline .myNotes,.sizeTools button,.byline .deep{padding-inline:4px}
+  .sizeTools .sizeReset{min-width:38px;font-size:11px}
+  .byline .deep svg{display:none}
+  .byline .deep{font-size:11px}
+  .textTools,.byline{gap:3px}
+}
+
+/* The floating reader uses the active article, leaving the slide at full size. */
+body.presenting.floating .activePage .prose{
+  --float-display:flex;--fw:min(clamp(410px,36vw,590px),100vw - 24px);
+  --fh:min(72dvh,760px,100dvh - var(--bottom) - 24px);
+  display:flex;flex-direction:column;position:fixed;z-index:5;
+  width:var(--fw);height:var(--fh);
+  left:clamp(10px,var(--float-x,calc(100vw - var(--fw) - 18px)),100vw - var(--fw) - 10px);
+  top:clamp(10px,var(--float-y,18px),100dvh - var(--fh) - var(--bottom) - 10px);
+  background:var(--paper);border:1px solid var(--edge);border-radius:14px;
+  box-shadow:0 14px 60px #0003,0 4px 12px #0002;overflow:hidden
+}
+.floatHead{display:var(--float-display,none);flex:none;align-items:center;gap:8px;
+ background:var(--chrome);border-bottom:1px solid var(--line);padding:7px 10px;
+ font-size:13px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.floatHead>svg{color:var(--mid)}
+.floatHead strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.floatHead:active{cursor:grabbing}
+.floatClose{margin-left:auto;gap:6px;padding:5px}
+.floatClose kbd{font-size:11px}
+.floatHead+.scroll{min-height:0}
+#presentText[aria-pressed=true]{background:#ffffff29;box-shadow:inset 0 0 0 1px #fff6}
+@media(max-width:990px){#presentBar button span,#presentBar button kbd{display:none}}
+@media(max-width:540px){
+ #presentBar{grid-template-columns:auto 1fr auto}
+ #presentBar .presentNav{justify-content:center}
+ #presentBar button{padding:6px}
+}
+@media(max-width:365px){
+ #presentBar{padding-inline:3px}
+ #presentBar button{padding:5px}
+ #presentNumber{min-width:48px;font-size:11px}
+}
+
+/* Persistent study highlights are independent of the temporary spoken cue. */
+[data-color=Yellow]{--swatch:#ffe585;--swatch-line:#8c6113}
+[data-color=Mint]{--swatch:#a5ebc3;--swatch-line:#166347}
+[data-color=Blue]{--swatch:#afd9ff;--swatch-line:#214f97}
+[data-color=Rose]{--swatch:#ffbdd1;--swatch-line:#99415e}
+.userMark{background:var(--swatch);color:#282321;cursor:pointer;border-radius:3px;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.userMark[data-note]{border-bottom:2px dotted var(--swatch-line)}
+.userMark:hover{box-shadow:0 0 0 2px var(--swatch-line)}
+.userMark a,.userMark .katex{color:inherit}
+.future .userMark{background:color-mix(in srgb,var(--swatch) 22%,var(--paper));color:var(--mid);box-shadow:inset 0 -2px var(--swatch)}
+.talking .userMark{background:transparent;color:inherit;box-shadow:inset 0 -3px var(--swatch-line)}
+#inkTool{position:fixed;z-index:12;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;
+  border-radius:12px;padding:7px;background:var(--chrome);border:1px solid var(--line);box-shadow:0 5px 30px #0003}
+.inkActions,#inkColors,#inkEditor>div{display:flex;align-items:center;gap:4px}
+#inkTool button{padding:7px;min-height:32px;font-size:13px;gap:5px}
+#inkColors{padding-right:7px;margin-right:2px;border-right:1px solid var(--line)}
+#inkColors button{border-radius:100%;padding:2px;width:32px;border:2px solid transparent}
+#inkColors button:before{content:'';width:24px;height:24px;border-radius:50%;background:var(--swatch);border:1px solid #0002}
+#inkColors button[aria-pressed=true],#inkColors button:hover{border-color:var(--ink)}
+#inkTool #inkClose{margin-left:auto}
+#inkDelete{color:var(--hot)}
+#inkEditor{width:min(306px,100vw - 34px);padding:5px}
+#noteBody{resize:vertical;width:100%;color:var(--ink);font:16px/1.45 var(--sans);
+  padding:9px;border-radius:7px;background:var(--paper);border:1px solid var(--edge);display:block}
+#noteBody:focus{outline:2px solid var(--accent);outline-offset:-1px}
+#inkEditor>div{justify-content:space-between;margin-top:7px;font-size:12px;color:var(--mid)}
+#inkTool #inkDone{background:var(--teal);color:var(--paper);padding-inline:15px}
+#notebook{width:min(560px,95vw)}
+#notesHint{color:var(--mid);font-size:14px;margin-bottom:12px}
+#entries button{display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;
+ margin-block:10px;border:1px solid var(--line);border-left:6px solid var(--swatch);padding:12px 15px}
+#entries small,#entries strong,#entries span{display:block}
+#entries small{font-weight:550;color:var(--mid)}
+#entries strong{margin-top:5px;font:550 18px/1.35 var(--serif)}
+#entries span{margin-top:7px;font-size:14px;white-space:pre-wrap;font-weight:450}
+@media(max-width:410px){#notebook{padding:18px}#notesTitle{font-size:25px}}
+@media(max-width:350px){#inkTool button{padding:5px}.inkActions,#inkColors{gap:2px}}

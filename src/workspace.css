@@ -1,0 +1,197 @@
+/* Pane layout controls stay accessible even when their pane is collapsed. */
+.paneTools{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;gap:2px;padding:2px;margin-right:7px}
+.paneTools button{gap:6px;font-size:13px;padding:6px 8px;color:var(--mid);border-radius:6px}
+.paneTools button[aria-pressed=true]{color:var(--paper);background:var(--teal)}
+@media(max-width:1250px){.paneTools i{display:none}}
+@media(max-width:930px){.paneTools span span{display:none}}
+.pager button.zoom{font-size:13px;color:var(--teal);gap:6px;font-weight:650}
+.pager button.zoom:hover{background:var(--hover)}
+@container(max-width:500px){.pager .zoom span{display:none}}
+@media(max-width:1160px){
+  header{padding-inline:16px}
+  .utilities button{padding:8px}
+  .paneTools button{padding:6px}
+  .paneTools{margin-right:3px}
+  .brand{font-size:21px;gap:9px}
+  .modes button{padding-inline:10px}
+}
+@media(max-width:1020px){
+  .modes span{display:none}
+  .modes button{padding:8px}
+  .utilities{gap:2px}
+}
+@media(max-width:800px){
+  header{padding:0 12px}
+  .utilities button{padding:7px}
+  .paneTools button{padding:5px}
+  .brand{font-size:19px}
+  .pager .zoom span{display:none}
+}
+@media(max-width:555px){
+  header{padding-inline:9px;gap:4px}
+  .brand div{display:none}
+  .brand img{display:block;width:30px}
+  .modes{margin-left:0}
+  .utilities{margin-left:auto}
+  .modes button,.utilities button{padding:6px}
+  .paneTools button{padding:5px}
+}
+@media(max-width:380px){
+  header .brand{display:none}
+  header{padding-inline:6px}
+  .utilities,.paneTools{gap:0}
+  .paneTools button{font-size:12px}
+}
+#divider:hover,#divider:focus-visible,.resizing #divider{background:linear-gradient(90deg,transparent 41%,var(--teal) 41% 59%,transparent 59%)}
+#divider:after{height:42px}
+body:not([data-pane=both]) #divider{visibility:hidden}
+body.resizing #divider{visibility:visible;opacity:1}
+body.resizing:not([data-pane=both]) #divider{opacity:0}
+:root{--rail:44px}
+#restoreSplit{
+  position:fixed;top:var(--top);bottom:var(--bottom);width:var(--rail);z-index:3;
+  flex-direction:column;gap:14px;padding:0;border-radius:0;color:var(--teal);
+  background:var(--pale);box-shadow:inset 0 0 0 1px var(--line)
+}
+#restoreSplit:hover{background:var(--hover)}
+#restoreSplit:focus-visible{outline-offset:-4px}
+#restoreSplit i{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:28px;height:28px;background:var(--chrome)}
+#restoreSplit span{writing-mode:vertical-rl;text-orientation:mixed;font-size:13px;letter-spacing:.04em;font-weight:700}
+[data-pane=text] #restoreSplit{left:0}
+[data-pane=slide] #restoreSplit{right:0}
+[data-pane=text] #restoreSplit span{transform:rotate(180deg)}
+body[data-pane=slide]:not(.presenting) main{margin-right:var(--rail);padding-bottom:0}
+body[data-pane=text]:not(.presenting) main{margin-left:var(--rail)}
+body[data-pane=slide] section.page,body[data-pane=text] section.page{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:var(--paper)
+}
+body[data-pane=slide] .prose{display:none}
+body[data-pane=slide] .stage{align-self:stretch;max-height:none;border:0;position:relative}
+body[data-pane=slide].book section.page{height:100%;min-height:100%}
+body[data-pane=slide] .stage .canvas{height:auto;flex:1}
+body[data-pane=slide] .folio,body[data-pane=slide] .stepnav{height:clamp(44px,7.5dvh,80px)}
+body[data-pane=slide] .narration{padding-top:10px;min-height:62px;max-width:1050px}
+body[data-pane=slide].book:not(.noCaptions) .stage .narration{display:flex;position:static;border:0}
+body[data-pane=text]:not(.presenting) .stage{display:contents}
+body[data-pane=text]:not(.presenting) .canvas{display:none}
+body[data-pane=text] section.page{
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  justify-items:center;align-items:stretch
+}
+body[data-pane=text].book section.page{grid-template-rows:auto auto auto auto;align-content:start}
+body[data-pane=text] .prose{grid-row:2;width:100%}
+body[data-pane=text] .narration{grid-row:3;min-height:0;padding:13px 10px;border-top:1px solid var(--line);font-size:15px}
+body[data-pane=text] .stepnav{grid-row:4}
+body[data-pane=text] .folio,body[data-pane=text] .stepnav,body[data-pane=text] .narration{
+  width:min(850px,100%);padding-inline:clamp(12px,2.5vw,30px)
+}
+body[data-pane=text] .folio,body[data-pane=text] .stepnav{height:58px;padding-block:4px}
+body[data-pane=text] .folio{border-bottom:1px solid var(--line)}
+body[data-pane=text].book .folio{background:var(--desk);position:sticky;top:0;z-index:1}
+@media(max-width:800px){
+  :root{--rail:34px}
+  #restoreSplit i{width:23px;height:23px}
+  body[data-pane=text] .folio,body[data-pane=text] .stepnav{height:44px}
+  body[data-pane=text].book .activePage .narration{left:var(--rail);width:calc(100% - var(--rail))}
+}
+@media(max-width:510px){
+  body:not([data-pane=both]) .heading strong,body:not([data-pane=both]) .stepdots span{display:none}
+  body:not([data-pane=both]) .stepnav button.dir{padding-inline:5px;font-size:11px}
+  body:not([data-pane=both]) .stepdots button{padding-inline:2px}
+  body:not([data-pane=both]) .heading{font-size:13px}
+  body:not([data-pane=both]) .pager{gap:2px}
+  body:not([data-pane=both]) .pager .zoom{margin:0}
+}
+@media(max-width:355px){
+  body:not([data-pane=both]) .stepnav button.dir svg{display:none}
+}
+
+/* Present the interactive canvas on its own, with a compact control strip. */
+body.presenting{--top:0px;--bottom:55px;background:var(--surround)}
+body.presenting header,body.presenting footer,body.presenting #divider,body.presenting #restoreSplit,
+body.presenting .prose,body.presenting .folio,body.presenting .stepnav{display:none}
+body.presenting main{grid-row:2;overflow:hidden}
+body.presenting main section.page{height:100%;grid-template:100% / minmax(0,1fr);background:none;justify-items:stretch}
+body.presenting main .stage{height:100%;width:100%;max-height:none;border:0;padding:0;align-self:stretch;background:none}
+body.presenting main .stage .canvas{height:auto;flex:1}
+body.presenting .frame{box-shadow:none;border-radius:0}
+body.presenting:not(.listening) .narration{display:none}
+body.presenting.listening main .narration{
+  max-width:1050px;color:white;min-height:0;border:0;gap:10px;
+  padding:10px 20px 4px;width:100%;background:transparent
+}
+body.presenting .narration svg{color:#a8dace}
+#presentBar{
+  grid-row:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:0 18px;font-size:14px;color:#eff7f5
+}
+#presentBar>div{display:flex;gap:6px;align-items:center}
+#presentBar>div:last-child{justify-content:flex-end}
+#presentBar button{padding:8px 10px;gap:8px}
+#presentBar button:hover:enabled{background:#ffffff21;color:white}
+#presentBar kbd{font-weight:500;border-color:#ffffff4d;background:#ffffff12;color:inherit}
+#presentBar button:focus-visible{outline-color:#ffbe55;outline-offset:0}
+#presentNumber{min-width:74px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.07em}
+@media(max-width:770px){
+  #presentBar{padding:0 6px}
+  #presentBar button{padding:7px}
+  #presentBar button span,#presentBar kbd{display:none}
+  #presentBar>div{gap:1px}
+  #presentNumber{min-width:58px;font-size:12px}
+}
+@media(max-width:440px){#presentFull{display:none}}
+@media(max-height:510px){
+  body.presenting{--bottom:44px}
+  body.presenting.listening main .narration{padding:3px 10px}
+}
+
+/* Search */
+#searchDialog{width:min(620px,calc(100vw - 24px));padding:23px 26px;max-height:92dvh;overscroll-behavior:contain}
+#searchDialog[open]{display:flex;flex-direction:column}
+#searchDialog h2{font-size:31px}
+#searchDialog .dialog-head{margin-bottom:13px}
+.queryBox,.matchRow,.matchRow>div,.searchKeys{display:flex;align-items:center}
+.queryBox{padding:10px 14px;gap:10px;border:1px solid var(--edge);border-radius:9px;background:var(--chrome);color:var(--teal)}
+.queryBox:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px var(--pale)}
+#query{cursor:text;flex:1;min-width:0;background:transparent;border:0;outline:none;font-size:17px;color:var(--ink);width:100%}
+#query::placeholder{color:var(--mid)}
+.matchRow{margin:15px 0 8px;justify-content:space-between;gap:8px}
+.matchRow>div{gap:2px;padding:3px;border-radius:9px;background:var(--pale)}
+.matchRow button{padding:6px 11px;font-size:13px;border-radius:7px;color:var(--mid)}
+.matchRow [aria-pressed=true]{color:var(--paper);background:var(--teal)}
+#matchCount,#searchHint,.searchKeys,#results small{font-size:13px;color:var(--mid)}
+#searchHint{margin:3px 0 13px;line-height:1.5}
+#results{overflow:auto;min-height:0;scrollbar-width:thin;border-block:1px solid var(--line);padding:5px 0}
+#results button{
+  width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;text-align:left;
+  padding:12px 10px;gap:12px;white-space:normal;align-items:center
+}
+#results button.chosen{background:var(--hover);color:var(--ink)}
+#results button:hover{background:var(--pale)}
+#results button:focus-visible{outline-offset:-3px}
+#results b{padding:6px 2px;text-align:center;border:1px solid var(--line);border-radius:7px;font:650 14px/1.2 var(--sans);background:var(--chrome);color:var(--teal)}
+#results strong{font-size:16px;letter-spacing:-.018em;font-weight:650;display:block}
+#results small{display:block;font-weight:450;line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
+#results mark{background:var(--marked);color:var(--mark-text);border-radius:2px}
+#results button>small{font-size:12px;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+.noMatches{color:var(--mid);padding:23px 4px;text-align:center}
+.searchKeys{gap:5px;margin-top:14px;font-size:12px}
+.searchKeys kbd:nth-of-type(n+3){margin-left:12px}
+@media(max-width:510px),(max-height:520px){
+  #searchDialog{padding:14px;max-height:95dvh}
+  #searchDialog h2{font-size:25px}
+  #searchDialog .dialog-head{margin-bottom:7px}
+  #searchClose{padding:5px}
+  #results button{padding:9px 7px;gap:8px;grid-template-columns:38px minmax(0,1fr)}
+  #results button>small,.searchKeys{display:none}
+  #results strong{font-size:15px}
+  .matchRow{margin:8px 0 2px}
+  #searchHint,#matchCount{font-size:12px}
+  #searchHint{margin:5px 0}
+  .matchRow button{padding:5px 7px;font-size:12px}
+}
+@media(max-height:460px){
+  #searchDialog .dialog-head h2{display:none}
+  #searchDialog .dialog-head{position:absolute;right:14px;top:17px}
+  .queryBox{margin-right:46px;padding-block:6px}
+}

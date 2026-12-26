@@ -1,0 +1,82 @@
+/* The same palette paints the page, its shadow trees and the picker sample.
+   Light and dark variants adapt the published colors for continuous reading. */
+[data-theme=sepia]{
+  color-scheme:light;--page:#f7eedc;--card:#fff7e8;--chrome:#fcf4e5;--desk:#eadeca;
+  --text:#382c23;--mid:#6f5944;--accent:#83441e;--hot:#a33325;--quiet:#776958;--surround:#33281f
+}
+[data-theme=classic]{
+  color-scheme:light;--page:#fffefa;--card:#fcfbf5;--chrome:#fff;--desk:#eaf0ed;
+  --text:#193b3f;--mid:#516b6c;--accent:#006f62;--hot:#b34219;--quiet:#687777;--surround:#102e30
+}
+[data-theme=solar-light]{
+  color-scheme:light;--page:#fdf6e3;--card:#fdf6e3;--chrome:#fbf3dd;--desk:#eee8d5;
+  --text:#073642;--mid:#526970;--accent:#086ca1;--hot:#b33d1d;--quiet:#667271;--surround:#002b36
+}
+[data-theme=latte]{
+  color-scheme:light;--page:#eff1f5;--card:#f7f8fb;--chrome:#fafbfe;--desk:#e6e9ef;
+  --text:#393d59;--mid:#5b5f77;--accent:#204fc0;--hot:#b82052;--quiet:#686c80;--surround:#303249
+}
+[data-theme=solar-dark]{
+  color-scheme:dark;--page:#002b36;--card:#073642;--chrome:#05313c;--desk:#00212a;
+  --text:#eee8d5;--mid:#adc0be;--accent:#54c7bc;--hot:#ffa373;--quiet:#829b9f;--surround:#001d25
+}
+[data-theme=nord]{
+  color-scheme:dark;--page:#2e3440;--card:#3b4252;--chrome:#333a47;--desk:#272d38;
+  --text:#eceff4;--mid:#c5cedc;--accent:#88c0d0;--hot:#ebcb8b;--quiet:#939eb1;--surround:#202530
+}
+[data-theme=mocha]{
+  color-scheme:dark;--page:#1e1e2e;--card:#252537;--chrome:#181825;--desk:#11111b;
+  --text:#cdd6f4;--mid:#bac2de;--accent:#cba6f7;--hot:#fab387;--quiet:#888da6;--surround:#11111b
+}
+:root{
+  --ink:var(--text);--paper:var(--page);--teal:var(--accent);
+  --line:color-mix(in srgb,var(--text) 21%,var(--page));
+  --edge:color-mix(in srgb,var(--text) 43%,var(--page));
+  --pale:color-mix(in srgb,var(--accent) 10%,var(--page));
+  --hover:color-mix(in srgb,var(--accent) 16%,var(--page));
+  --data-teal:#007468;--marked:#ffe09c;--mark-text:#332813;
+}
+:root[data-theme=mocha],:root[data-theme=nord],:root[data-theme=solar-dark]{
+  --data-teal:#57cbbb;--marked:#f2cf87;--mark-text:#282021
+}
+.brand path{stroke:var(--accent)}
+.brand g{stroke:var(--text);fill:var(--chrome)}
+dialog,option{background:var(--chrome);color:var(--ink)}
+::selection{color:var(--page);background:var(--accent)}
+#theme{gap:6px;font-size:14px}
+#themeDialog{width:min(594px,calc(100vw - 24px));padding:25px 28px 28px}
+#themeDialog .dialog-head{margin-bottom:14px}
+#themeDialog .label{display:block;margin:18px 0 8px;color:var(--mid)}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.swatches button{
+  border-radius:10px;display:block;white-space:normal;border:1px solid var(--line);
+  position:relative;padding:5px;font-size:13px;color:var(--ink)
+}
+.swatches button[aria-pressed=true]{box-shadow:0 0 0 1px var(--accent);border-color:var(--accent);color:var(--accent)}
+.swatches button:hover{border-color:var(--accent)}
+.swatches button[aria-pressed=true]:after{
+  content:'✓';position:absolute;right:10px;top:10px;width:19px;line-height:19px;
+  border-radius:50%;background:var(--accent);color:var(--paper)
+}
+.sample{
+  font:550 32px/1 var(--serif);letter-spacing:-.05em;color:var(--text);
+  display:flex;align-items:center;justify-content:center;background:var(--page);
+  box-shadow:inset 0 0 0 1px #8882;border-radius:6px;height:68px;margin-bottom:7px;gap:4px
+}
+.sample::after{content:'';background:var(--accent);width:7px;height:7px;border-radius:100%;margin-top:15px}
+.swatches button small{font-size:12px;font-weight:500;display:block;padding-bottom:2px}
+@media(max-width:1150px){#theme span{display:none}}
+@media(max-width:635px){.brand div{display:none}}
+@media(max-width:355px){.utilities button,.modes button{padding:5px}}
+@media(max-width:530px),(max-height:540px){
+  #themeDialog{padding:14px 16px 18px;max-height:95dvh}
+  #themeDialog h2{font-size:26px}
+  #themeDialog .dialog-head{margin-bottom:0}
+  #themeDialog .label{margin:10px 0 6px}
+  .swatches{gap:6px}
+  .swatches button{font-size:12px}
+  .sample{height:48px;font-size:25px;margin-bottom:4px}
+  .swatches button[aria-pressed=true]:after{right:6px;top:5px;width:15px;line-height:15px;font-size:11px}
+}
+@media(max-width:485px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:440px){.sample{height:30px;font-size:20px}.sample::after{margin-top:8px}.swatches button{padding:4px}.swatches button small{display:inline;font-size:11px}}

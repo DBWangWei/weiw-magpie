@@ -1,0 +1,24 @@
+{
+  "name": "weiw-magpie",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read slides, follow bilingual narration and practice with a local learning library.",
+  "repository": "github:DBWangWei/weiw-magpie",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "start": "node library/server.mjs",
+    "test": "node --test \"flash-tests/*.test.mjs\" \"test/*.test.mjs\"",
+    "test:browser": "node test/browser.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "esbuild": "0.25.12",
+    "katex": "0.19.1",
+    "playwright": "1.59.1"
+  }
+}

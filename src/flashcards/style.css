@@ -1,0 +1,118 @@
+
+/* Extension-owned chrome. Use the reader's type and contrast tokens in every palette. */
+#fcOpen{padding:7px;gap:5px;min-height:34px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--teal);background:var(--pale)}
+#fcOpen span:empty{display:none}
+header #pluginBar:has(>[data-plugin=flashcards]:last-child){max-width:none;overflow:visible}
+#fcPanel{padding:0;width:min(730px,calc(100vw - 22px));max-width:none;height:min(750px,92dvh);max-height:96dvh;background:var(--chrome);color:var(--ink);border:1px solid var(--line);font:15px/1.5 var(--sans);overflow:hidden}
+#fcPanel[open]{display:flex;flex-direction:column}
+#fcPanel *{min-width:0;overflow-wrap:anywhere}
+#fcPanel button{flex-shrink:0;white-space:normal;font-size:14px}
+#fcPanel .fcHead,#fcPanel nav,#fcPanel .fcFoot,#fcPanel .fcActions,#fcPanel .fcRow,#fcPanel .fcRow>div,#fcPanel .fcSwitch,#fcPanel h2{display:flex;gap:6px;align-items:center}
+#fcPanel .fcHead{padding:17px 21px 9px 28px}
+#fcPanel h2{font:570 26px/1.25 var(--serif);letter-spacing:-.035em;margin:0 auto 0 0;gap:11px}
+#fcPanel h2 svg{color:var(--teal);align-self:flex-start;margin-top:3px}
+#fcPanel .fcHead button{padding:8px}
+#fcPanel nav{border-bottom:1px solid var(--line);gap:21px;padding:0 28px}
+#fcPanel nav button{border-radius:0;padding:9px 0 11px;border-bottom:3px solid transparent;color:var(--mid)}
+#fcPanel nav [aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+#fcPanel .fcActions,#fcPanel .fcRow,#fcPanel .fcRow>div{flex-wrap:wrap}
+#fcPanel .fcRow{justify-content:space-between;margin:0 0 15px;gap:12px}
+#fcPanel .fcRow>small{flex:1 1 130px}
+#fcPanel .fcRow>span,#fcPanel small,#fcPanel .fcFoot,#fcPanel .fcTip{color:var(--mid);font-size:13px}
+#fcPanel small{display:block;line-height:1.5}
+#fcPanel .fcTip{text-align:center;margin:22px auto}
+#fcPanel .fcFoot{justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:12px 28px}
+#fcPanel .fcFoot span:last-child{flex:none}
+#fcPanel .fcFoot span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fcContent{overflow:auto;overscroll-behavior:contain;padding:22px 28px 26px;background:var(--paper);flex:1;scrollbar-width:thin;outline:none}
+#fcNotice{padding:10px 28px;color:var(--teal);background:var(--pale);font-size:14px;font-weight:580}
+#fcNotice.fcError{color:var(--hot)}
+#fcPanel label{display:block;color:var(--mid);font-weight:570;font-size:14px;margin:12px 0}
+#fcPanel label:has(select),#fcPanel .fcRow label{margin:0}
+#fcPanel select,#fcPanel textarea,#fcPanel input{display:block;max-width:100%;padding:9px 11px;background:var(--chrome);font:450 15px/1.42 var(--sans);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:100%;margin:6px 0}
+#fcPanel select{font-weight:570}
+#fcPanel input,#fcPanel textarea{cursor:text}
+#fcPanel textarea{resize:vertical;min-height:67px}
+#fcPanel .fcRow>select{max-width:60%;width:auto;font-size:14px}
+#fcPanel #fcFilter{flex:1 1 115px}
+#fcPanel h3{font:540 28px/1.24 var(--serif);letter-spacing:-.024em;margin:.45em 0}
+#fcPanel h4{font-size:15px;margin:22px 0 12px}
+#fcPanel p{margin:.75em 0;white-space:pre-line}
+#fcPanel .fcPaper,#fcPanel .fcDetail,#fcPanel .fcRoute{padding:clamp(17px,3vw,28px);border:1px solid var(--line);border-radius:13px;background:var(--chrome)}
+#fcPanel .fcPaper{border-top:4px solid var(--teal);box-shadow:0 4px var(--pale),0 6px var(--line)}
+#fcPanel .fcPaper h3{font-size:clamp(24px,2.3vw,31px);margin:20px 0}
+#fcPanel .fcPaper textarea{background:var(--paper);margin-bottom:18px;font-size:16px}
+#fcPanel .fcPaper>.fcRow:last-child,#fcPanel .fcEdge>.fcRow{margin:0}
+#fcPanel .fcKicker,#fcPanel .fcKicker span{font:680 12px/1.4 var(--sans);color:var(--teal);text-transform:uppercase;letter-spacing:.09em}
+#fcPanel .fcMain{background:var(--teal);color:var(--chrome);padding:11px 16px}
+#fcPanel .fcMain:hover{background:var(--ink);color:var(--chrome)}
+#fcPanel .fcLink{color:var(--teal);text-align:left}
+#fcPanel .fcHint,#fcPanel .fcSolution,#fcPanel .fcYour,#fcPanel blockquote{margin:16px 0;padding:14px 18px;background:var(--pale);border-radius:7px;white-space:pre-line}
+#fcPanel .fcHint,#fcPanel blockquote{border-left:3px solid var(--teal);border-radius:0 7px 7px 0}
+#fcPanel .fcYour,#fcPanel blockquote{background:var(--desk);font-size:14px}
+#fcPanel .fcSolution strong{color:var(--teal);font-size:13px}
+#fcPanel .fcSolution p{font:470 19px/1.4 var(--serif)}
+#fcPanel .fcRatings,#fcPanel .fcStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#fcPanel .fcRatings{scroll-margin-bottom:24px}
+#fcPanel .fcRatings button{flex-direction:column;gap:4px;border:1px solid var(--line);padding:12px 4px}
+#fcPanel .fcRatings button:first-child{color:var(--hot)}
+#fcPanel .fcRatings [data-id=good]{background:var(--pale);border-color:var(--teal);color:var(--teal)}
+#fcPanel .fcRatings span{color:var(--mid);font-size:12px}
+#fcPanel .fcRatings button:hover{border-color:var(--teal)}
+#fcPanel .fcStats{border-block:1px solid var(--line);padding:16px 0}
+#fcPanel .fcStats b{font:560 34px/1.1 var(--serif);color:var(--teal)}
+#fcPanel .fcBlank{padding:40px 4px;text-align:center}
+#fcPanel .fcBlank b{font-size:40px;color:var(--teal)}
+#fcPanel .fcBlank button{margin:20px auto}
+#fcPanel details{border-top:1px solid var(--line);padding:0;margin:0}
+#fcPanel summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;padding:15px 0;font-weight:590}
+#fcPanel summary::-webkit-details-marker{display:none}
+#fcPanel summary:after{content:'+';color:var(--teal);font-size:20px;margin-left:auto}
+#fcPanel details[open]>summary:after{content:'−'}
+#fcPanel summary span{flex:1}
+#fcPanel summary small{white-space:nowrap;flex:none}
+#fcPanel details[open]{padding-bottom:15px}
+#fcPanel .fcSwitch{border-radius:10px;background:var(--pale);padding:4px;margin-bottom:21px}
+#fcPanel .fcSwitch button{flex:1}
+#fcPanel .fcSwitch .chosen{background:var(--chrome);color:var(--teal);box-shadow:0 1px 3px #0001}
+#fcPanel .fcCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}
+#fcPanel .fcCompare p{font:500 19px/1.36 var(--serif)}
+#fcPanel .fcCompare small{margin:.6em 0}
+#fcPanel .fcLog,#fcPanel .fcCourse,#fcPanel .fcEdge{border-top:1px solid var(--line);margin:0;padding:12px 0}
+#fcPanel .fcCourse>div{display:block;flex:1}
+#fcPanel .fcOr{font-size:12px;font-weight:bold;text-align:center;padding:10px;color:var(--teal)}
+#fcPanel .fcRoute{padding:16px 20px 0}
+#fcPanel .fcEdge p{margin:4px 0;color:var(--mid)}
+#fcPanel #fcEdge{margin-top:15px}
+#fcPanel .fcActions{margin:10px 0}
+@media(max-width:1140px){
+ header #statsSummary{display:none}
+}
+@media(max-width:840px){
+ header #pluginBar{gap:2px}
+ header #fcOpen{padding:5px;gap:2px}
+}
+@media(max-width:760px){
+ header #fcOpen span{display:none}
+}
+@media(max-width:620px){
+ #fcPanel .fcHead{padding:12px 10px 6px 16px}
+ #fcPanel .fcHead h2{font-size:22px}
+ #fcContent{padding:15px}
+ #fcPanel nav{gap:0;justify-content:space-between;padding:0 12px}
+ #fcPanel nav button{font-size:clamp(11px,3.3vw,14px)}
+ #fcPanel .fcRow{gap:6px}
+ #fcPanel .fcRow>select{max-width:100%}
+ #fcPanel .fcFoot,#fcNotice{font-size:12px;padding:9px 13px}
+ #fcPanel .fcCompare{grid-template-columns:1fr}
+ #fcPanel .fcRatings,#fcPanel .fcStats{grid-template-columns:1fr 1fr}
+ #fcPanel .fcRow b{flex:1}
+ #inkTool .inkActions{flex-wrap:wrap}
+}
+
+
+#fcPanel .fcForecast{padding:14px 0;margin:1em 0;border-block:1px solid var(--line)}
+#fcPanel .fcForecast svg{max-width:520px;width:100%;font:12px var(--sans);fill:var(--mid);margin:7px auto}
+
+#fcOffer{position:fixed;top:calc(var(--top) + 8px);right:11px;z-index:9;display:flex;align-items:center;flex-wrap:wrap;gap:7px;max-width:calc(100vw - 22px);border:1px solid var(--line);padding:10px 13px;background:var(--chrome);box-shadow:0 8px 30px #20160924;border-radius:12px}
+#fcOffer .fcMain{background:var(--teal);color:var(--chrome)}

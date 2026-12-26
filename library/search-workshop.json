@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "version": 0,
+  "courses": [
+    {
+      "id": "retrieval",
+      "revision": "1",
+      "title": "Literature search · What did the next query add?"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "retrieval.concept.work",
+      "name": "Deduplication by work",
+      "aliases": ["Work-level deduplication", "文献去重"],
+      "definition": "Map each result record to a verified work identifier. Count records with the same work identifier once, even when preprints and journal articles have different titles or record identifiers.",
+      "domain": "Literature search"
+    },
+    {
+      "id": "retrieval.concept.increment",
+      "name": "Incremental value",
+      "aliases": ["Marginal gain", "边际增益", "Δ(x | S)"],
+      "definition": "For any set function f, the marginal gain of an unused candidate x at S is f(S ∪ {x}) − f(S). The change can have either sign or be zero.",
+      "domain": "Set functions"
+    },
+    {
+      "id": "retrieval.concept.yield",
+      "name": "Marginal gain in work coverage",
+      "aliases": ["New-work yield", "新增文献数"],
+      "definition": "When the score counts distinct works, the marginal gain of a search is the number of work identifiers in its results that are absent from the current library. Each new work contributes one.",
+      "domain": "Literature search"
+    },
+    {
+      "id": "retrieval.concept.rate",
+      "name": "Marginal gain per screening minute",
+      "aliases": ["New works per minute", "每分钟新增文献数"],
+      "definition": "Divide the count of newly covered works by the additional screening time in minutes. The time must be positive. A search with the larger gain can have the smaller rate.",
+      "domain": "Literature search"
+    }
+  ],
+  "goals": [
+    {
+      "id": "retrieval.goal.resolve",
+      "conceptId": "retrieval.concept.work",
+      "name": "Resolve records to distinct works",
+      "rubric": "Group all records by the verified work identifier and explain which evidence controls the grouping when titles disagree."
+    },
+    {
+      "id": "retrieval.goal.count",
+      "conceptId": "retrieval.concept.yield",
+      "name": "List the additions after deduplication",
+      "rubric": "Use the supplied mapping to remove duplicate versions, exclude earlier holdings and list the remaining work identifiers with their count."
+    },
+    {
+      "id": "retrieval.goal.signed",
+      "conceptId": "retrieval.concept.increment",
+      "name": "Compute a signed gain for a search",
+      "rubric": "Identify the baseline and compute the change under the stated scoring rule. Explain the sign using the newly found works."
+    },
+    {
+      "id": "retrieval.goal.choose",
+      "conceptId": "retrieval.concept.increment",
+      "name": "Compare two searches under a relevance penalty",
+      "rubric": "Resolve duplicate and previously seen records, name the new works for each query, compute both signed gains against the same baseline and choose the better query."
+    },
+    {
+      "id": "retrieval.goal.rate",
+      "conceptId": "retrieval.concept.rate",
+      "name": "Distinguish the largest gain from the fastest rate",
+      "rubric": "Calculate both rates with units and give the correct query for each of the two stated objectives."
+    }
+  ],
+  "cards": [
+    {
+      "id": "retrieval.card.versions",
+      "courseId": "retrieval",
+      "goalId": "retrieval.goal.resolve",
+      "prompt": "A verified catalogue maps records A and C to work W7, B to W8 and D to W9. A and B have identical titles. C is a retitled journal version of A. Which records should be grouped, and how many distinct works remain?",
+      "answer": "Group A and C as W7. Keep B as W8 and D as W9. Three works remain. The verified mapping resolves both the shared title of different works and the changed title of one work.",
+      "hint": "Write the work identifier beside each record before looking at its title.",
+      "kind": "Explain",
+      "familyId": "retrieval.family.versions",
+      "slide": 1,
+      "step": 1,
+      "cue": 0,
+      "quote": "A result row describes a record. Our unit of analysis is the underlying work."
+    },
+    {
+      "id": "retrieval.card.additions",
+      "courseId": "retrieval",
+      "goalId": "retrieval.goal.count",
+      "prompt": "Your library holds works M and N. A database returns six records with verified mappings a → M, b → P, c → P, d → Q, e → N and f → M. Which works should you add? Account for all six rows.",
+      "answer": "Add P and Q, a gain of two. Rows a, e and f refer to earlier holdings. Rows b and c are versions of P and supply one addition. Row d supplies Q.",
+      "hint": "First mark every row whose work is already in the library. Then group the remaining rows by work.",
+      "kind": "Calculate",
+      "familyId": "retrieval.family.additions",
+      "slide": 1,
+      "step": 1,
+      "cue": 0,
+      "quote": "An addition must be distinct within the query and absent from the existing library."
+    },
+    {
+      "id": "retrieval.card.penalty",
+      "courseId": "retrieval",
+      "goalId": "retrieval.goal.signed",
+      "prompt": "A search team scores a set of queries S by f(S) = 2R − I, where R and I count distinct relevant and irrelevant works found. Its current score is 18. Query x adds one relevant and three irrelevant works. What is the new score? Give Δ(x | S) and explain its sign.",
+      "answer": "The new score is 17. The gain is f(S ∪ {x}) − f(S) = 17 − 18 = −1. One relevant work earns two points and three irrelevant works cost three. Coverage increased by four works while the score fell.",
+      "hint": "Compute the contribution of each newly found work before updating the score.",
+      "kind": "Transfer",
+      "familyId": "retrieval.family.penalty",
+      "slide": 1,
+      "step": 1,
+      "cue": 0,
+      "quote": "The scoring rule determines whether another result helps or hurts."
+    },
+    {
+      "id": "retrieval.card.choice",
+      "courseId": "retrieval",
+      "goalId": "retrieval.goal.choose",
+      "prompt": "Choose one more query. Each new relevant work earns 2 points and each new irrelevant work costs 1. Your library already has A. The work IDs for the six rows from Broad are A, B, B, C, D, E. Focused returns B, F. A, B and F are relevant. C, D and E are irrelevant. List each query’s new works, calculate its gain and choose.",
+      "answer": "Broad adds B, C, D and E. A was known and B counts once. Its gain is 2 − 3 = −1. Focused adds B and F for a gain of 4. Choose Focused. Both options start from the library containing A, so B is new in both comparisons.",
+      "hint": "Reset the library to {A} before evaluating the second option. Separate each query’s new works by relevance.",
+      "kind": "Transfer",
+      "familyId": "retrieval.family.penalty",
+      "slide": 1,
+      "step": 1,
+      "cue": 0,
+      "quote": "Compare alternative queries against the same starting library."
+    },
+    {
+      "id": "retrieval.card.minutes",
+      "courseId": "retrieval",
+      "goalId": "retrieval.goal.rate",
+      "prompt": "Query L adds 12 distinct works and takes 30 minutes to screen. Query S adds 8 and takes 10 minutes. Both fit the available time, but you may run only one. Which wins for the largest number of additions? Which wins for additions per minute? Show both rates.",
+      "answer": "L wins on total additions, 12 versus 8. S wins on rate, 8 ÷ 10 = 0.8 new works per minute versus 12 ÷ 30 = 0.4 for L. A higher rate alone does not imply more additions from a single query.",
+      "hint": "Write the unit beside each quantity you compare. The second objective has a time denominator.",
+      "kind": "Critique",
+      "familyId": "retrieval.family.minutes",
+      "slide": 1,
+      "step": 1,
+      "cue": 0,
+      "quote": "The best query depends on whether the team values total additions or screening efficiency."
+    }
+  ],
+  "edges": [
+    {
+      "id": "retrieval.edge.resolve-count",
+      "from": "retrieval.goal.resolve",
+      "to": "retrieval.goal.count",
+      "kind": "requires",
+      "route": "work identifiers",
+      "evidence": "Rows b and c refer to one work. Counting each row would credit the same addition twice."
+    },
+    {
+      "id": "retrieval.edge.count-choose",
+      "from": "retrieval.goal.count",
+      "to": "retrieval.goal.choose",
+      "kind": "requires",
+      "route": "score new works",
+      "evidence": "Before assigning points, the solution must exclude A and count the two copies of B only once."
+    },
+    {
+      "id": "retrieval.edge.signed-choose",
+      "from": "retrieval.goal.signed",
+      "to": "retrieval.goal.choose",
+      "kind": "requires",
+      "route": "score new works",
+      "evidence": "Even after deduplication, Broad has more new works. The comparison must apply the relevance penalty to identify the better query."
+    },
+    {
+      "id": "retrieval.edge.count-rate",
+      "from": "retrieval.goal.count",
+      "to": "retrieval.goal.rate",
+      "kind": "helpful",
+      "route": "screening time",
+      "evidence": "Working out the numerator clarifies what is being timed. This exercise already supplies the deduplicated counts."
+    },
+    {
+      "id": "retrieval.edge.choose-rate",
+      "from": "retrieval.goal.choose",
+      "to": "retrieval.goal.rate",
+      "kind": "related",
+      "route": "objectives",
+      "evidence": "Both comparisons show how a different objective can reverse the ranking of two possible queries."
+    }
+  ],
+  "decisions": [],
+  "events": [],
+  "edgeLog": []
+}

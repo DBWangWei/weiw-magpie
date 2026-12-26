@@ -1,0 +1,152 @@
+
+#statsButton,#statsSummary{display:flex;align-items:center;gap:4px;white-space:nowrap}
+#statsButton{border-radius:9px;padding:7px;color:var(--teal);font-size:13px}
+#statsButton:focus-visible{outline-offset:-2px}
+#statsSummary{font-variant-numeric:tabular-nums;color:var(--ink)}
+#statsSummary b{font-weight:600;min-width:25px;text-align:left}
+#statsSummary svg{margin-left:3px}
+#statsPanel{padding:0;width:min(720px,calc(100vw - 26px));max-width:none;max-height:min(92dvh,800px);overflow:hidden}
+#statsPanel{
+ position:fixed;z-index:14;inset:0;margin:auto;height:fit-content;display:flex;flex-direction:column;
+ border:1px solid var(--line);border-radius:16px;background:var(--chrome);color:var(--ink);
+ box-shadow:0 18px 70px #1c161337,0 2px 7px #14100c16
+}
+#statsPanel .dialog-head{padding:21px 26px 0;gap:4px;margin:0}
+#statsTitle{margin-right:auto}
+#statsPanel .dialog-head button{padding:8px}
+.progressTabs,.plotHead,.plotHead div,.lastVisit,.progressFooter{display:flex;align-items:center}
+.progressTabs{gap:23px;border-bottom:1px solid var(--line);padding:3px 26px 0}
+.progressTabs button{border-radius:0;padding:12px 1px;border-bottom:3px solid transparent;color:var(--mid);font-size:14px}
+.progressTabs [aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.progressTabs span{font-size:12px;padding:2px 8px;border-radius:12px;background:var(--pale);font-variant-numeric:tabular-nums}
+.statsBody{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--card);padding:0 26px}
+#statsPanel dl{margin:0;display:grid;gap:14px}
+#statsPanel dt,.lastVisit b,.progressFooter,.intervalNote,#dayDetail{font:500 13px/1.45 var(--sans);color:var(--mid)}
+#statsPanel dd{margin:4px 0 0;line-height:1.15;letter-spacing:-.03em;font-weight:650;font-variant-numeric:tabular-nums}
+.statsNumbers{grid-template-columns:1.2fr .8fr 1fr;padding:20px 0;border-bottom:1px solid var(--line)}
+.statsNumbers dd{font-size:clamp(22px,4.2vw,32px)}
+#statsPanel .statsNumbers div:first-child dd{color:var(--teal)}
+.statsFacts{grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);padding:16px 0}
+.statsFacts dd{font-size:16px}
+.plotHead,.progressFooter,.lastVisit{justify-content:space-between;gap:8px}
+.plotHead{margin:18px 0 10px}
+.plotHead h3{font:650 16px/1.35 var(--sans);letter-spacing:-.02em;margin:0}
+.plotHead div{background:var(--pale);padding:3px;border-radius:8px}
+.plotHead button{font-size:12px;padding:5px 9px;border-radius:6px;color:var(--mid)}
+.plotHead button[aria-pressed=true]{color:var(--teal);background:var(--chrome);box-shadow:0 1px 3px #0001}
+#activityChart svg{width:100%;overflow:visible}
+#activityChart line{stroke:var(--line);stroke-dasharray:3 4}
+#activityChart text{fill:var(--mid);font:500 11px var(--sans)}
+#activityChart [data-day]{fill:color-mix(in srgb,var(--teal) 52%,var(--paper))}
+#activityChart .emptyDay{fill:var(--edge)}
+#activityChart .selected{fill:var(--teal)}
+#activityChart [role=button]{cursor:pointer;outline-offset:-2px}
+#dayDetail{font-size:14px;font-weight:650;color:var(--teal);text-align:right;margin:8px 0 16px;min-height:20px}
+.lastVisit{padding-top:15px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.intervalNote{padding:14px 0}
+.progressFooter{border-top:1px solid var(--line);padding:9px 0 13px;font-size:12px}
+.progressFooter button{color:var(--hot);font-size:12px;padding:6px}
+#awardGallery{display:grid;grid-template-columns:minmax(0,1fr) 44%;gap:18px;align-items:start;padding:18px 0 24px}
+.awardList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.awardTile{padding:7px 1px 10px;white-space:normal;min-width:0;flex-direction:column;gap:1px;border:1.5px solid transparent;border-radius:12px;font-size:12px}
+.awardTile[aria-pressed=true]{border-color:var(--teal);background:var(--pale)}
+.awardTile .badgeArt{width:min(85%,96px);height:auto;filter:drop-shadow(0 3px 3px #361d170f);margin-bottom:3px}
+.awardTile[data-earned=false]:not([aria-pressed=true]):not(:hover) svg{filter:saturate(.5);opacity:.84}
+.awardTile small{font-size:11px;color:var(--mid);font-weight:500}
+.awardTile[data-earned=true] small{color:var(--teal);font-weight:650}
+.medallion{text-align:center;padding:18px 14px;border:1px solid var(--line);border-radius:15px;background:radial-gradient(ellipse at 50% 36%,color-mix(in srgb,var(--enamel) 13%,transparent),transparent 65%),var(--chrome)}
+.medalState{text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
+#medalCanvas{width:min(100%,245px);aspect-ratio:1;height:auto;display:block;cursor:grab;touch-action:none;margin:0 auto}
+#medalCanvas:active{cursor:grabbing}
+.medallion h3{margin:0 0 6px;font-size:25px}
+.medallion p{font-size:14px;color:var(--mid);line-height:1.45;min-height:2.9em}
+.medallion progress{appearance:none;width:92%;height:7px;display:block;border:none;border-radius:6px;overflow:hidden;margin:18px auto 7px;background:var(--line);accent-color:var(--teal)}
+.medallion progress::-webkit-progress-bar{background:var(--line)}
+.medallion progress::-webkit-progress-value{background:var(--teal);border-radius:6px}
+.awardGoal{font-weight:600;font-size:13px;color:var(--mid);font-variant-numeric:tabular-nums}
+body{grid-template-columns:minmax(0,1fr)}
+header .brand{flex:0 1 auto;min-width:0}
+header .brand div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:1690px){
+ header{padding-inline:18px;gap:14px}
+ header .modes button{padding-inline:10px}
+ header .utilities{gap:2px}
+ header .utilities button{padding-inline:8px}
+ header .utilities .paneTools button{padding-inline:6px}
+ header .brand{font-size:22px;gap:10px}
+}
+@media(max-width:1480px){
+ header .paneTools i{display:none}
+}
+@media(max-width:1400px){
+ header #theme span,header #outline span,header .paneTools i{display:none}
+}
+@media(max-width:1250px){
+ header .modes span{display:none}
+ header .modes button{padding:8px}
+ header .brand{font-size:20px;gap:7px}
+ header .brand img{width:28px}
+ header{gap:8px;padding-inline:12px}
+}
+@media(max-width:1130px){
+ header #keys,header #expand{display:none}
+}
+@media(max-width:968px) and (min-width:580px){
+ header .brand div{display:none}
+ header .brand img{display:block}
+}
+@media(max-width:800px){
+ #statsButton{padding:5px 3px;font-size:12px}
+ #statsSummary svg{margin:0;width:13px}
+ #statsSummary,#statsButton{gap:3px}
+ header #pluginBar{gap:2px}
+}
+@media(max-width:739px) and (min-width:580px){
+ header .brand{display:none}
+ header{gap:6px;padding-inline:8px}
+ header .utilities{gap:0}
+ header .utilities button,header .modes button,header #outline{padding:6px}
+}
+@media(max-width:650px) and (min-width:580px){
+ header .modes{display:none}
+}
+@media(max-width:485px){
+ header .brand div{display:none}
+ header .brand img{display:block}
+}
+@media(max-width:361px){
+ body:not(.presenting) header{grid-template-columns:minmax(0,1fr) auto}
+ header .brand{display:none}
+ header #pluginBar{justify-self:start}
+}
+@media(max-width:600px){
+ #statsPanel{width:calc(100vw - 16px)}
+ #statsPanel .dialog-head{padding:11px 14px 0}
+ #statsTitle{font-size:24px}
+ .progressTabs{padding-inline:14px}
+ .progressTabs button{padding:9px 0}
+ .statsBody{padding-inline:14px}
+ #statsPanel .statsNumbers{padding:15px 0;gap:6px}
+ .statsNumbers dd{font-size:clamp(17px,5vw,24px)}
+ #statsPanel dt{font-size:12px}
+ .statsFacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #statsPanel .statsFacts{gap:12px}
+ #activityChart text{font-size:16px}
+ .plotHead{margin-top:13px}
+ .plotHead h3{font-size:14px}
+ .plotHead button{padding-inline:5px}
+ #awardGallery{grid-template-columns:1fr;gap:8px;padding-top:12px}
+ .awardList{grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}
+ .awardTile{font-size:11px;padding:4px 0}
+ .awardTile .badgeArt{width:min(92%,65px)}
+ .awardTile strong{font-size:10px}
+ .awardTile small{font-size:10px}
+ .medallion{padding:12px}
+ #medalCanvas{width:min(65%,185px)}
+ .medallion h3{font-size:21px}
+}
+@media(max-height:520px){
+ #statsPanel .dialog-head{padding-top:8px}
+ #statsTitle{font-size:22px}
+ .progressTabs button{padding-block:6px}
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="sepia"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Study greedy selection with interactive slides, English and Mandarin narration, notes and spaced flashcards.">
+<meta name="reader-library" content="">
+<meta name="theme-color" content="#fcf4e5">
+<script>
+const themeStorage='weiw-magpie.theme'
+// Set the saved palette before parsing the embedded audio to avoid a light flash.
+try{
+ const saved=localStorage.getItem(themeStorage)
+ if(saved)document.documentElement.dataset.theme=saved
+}catch{}
+</script>
+<title>Magpie · The greedy guarantee</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,@@favicon@@">
+<link rel="apple-touch-icon" href="data:image/png;base64,@@icon@@">
+<style id="common">@@commonCSS@@</style><style id="ui">@@css@@</style><style>@@themes@@</style></head>
+<body data-pane="both">
+<header>
+  <div class="brand"><img width="40" height="40" alt="" src="data:image/png;base64,@@icon@@"><div>Magpie</div></div>
+  <div id="pluginBar" role="group" aria-label="Study tools"></div>
+  <div class="modes" role="group" aria-label="Reading mode"><button id="focus" aria-pressed="true" title="One slide at a time (M)" aria-label="Guided"><i data-i="slide"></i><span>Guided</span></button><button id="book" aria-pressed="false" title="Continuous textbook (M)" aria-label="Textbook"><i data-i="book"></i><span>Textbook</span></button></div>
+  <div class="utilities">
+    <div class="paneTools" role="group" aria-label="Pane layout">
+      <button id="onlySlide" aria-label="Slides only" title="Slides only ([)" aria-keyshortcuts="[" aria-pressed="false"><i data-i="leftPane"></i><span>Slides<span> only</span></span></button>
+      <button id="bothPanes" title="Show both slides and text (&#92;)" aria-keyshortcuts="&#92;" aria-pressed="true"><i data-i="bothPanes"></i><span>Both</span></button>
+      <button id="onlyText" aria-label="Text only" title="Text only (])" aria-keyshortcuts="]" aria-pressed="false"><i data-i="rightPane"></i><span>Text<span> only</span></span></button>
+    </div>
+    <button id="theme" aria-label="Reading theme" title="Reading theme (Y)" aria-keyshortcuts="Y" aria-haspopup="dialog"><i data-i="theme"></i><span>Theme</span></button>
+    <button id="openSearch" title="Search slides (/)" aria-label="Search slides" aria-keyshortcuts="/"><i data-i="search"></i></button>
+    <button id="keys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><i data-i="keys"></i></button>
+    <button id="expand" title="Full screen (F)" aria-label="Full screen"><i data-i="full"></i></button>
+    <button id="settings" title="Settings (,)" aria-label="Settings" aria-haspopup="dialog" aria-keyshortcuts=","><i data-i="gear"></i></button>
+    <button id="outline" title="Lesson contents (T)" aria-label="Lesson contents"><i data-i="list"></i><span>Contents</span></button>
+  </div>
+</header>
+<main id="reader" aria-label="The greedy guarantee"></main>
+<div id="divider" role="separator" tabindex="0" aria-label="Resize columns" aria-orientation="vertical" aria-valuemin="38" aria-valuemax="68" aria-valuenow="56" title="Drag to resize or collapse · Double-click to reset · Enter to collapse"></div>
+<button id="restoreSplit" hidden title="Restore both panes (&#92;)" aria-label="Restore both panes" aria-keyshortcuts="&#92;"><i></i><span></span></button>
+<nav id="presentBar" aria-label="Presentation controls" hidden>
+  <div><button id="presentExit" title="Exit presentation (Esc)" aria-label="Exit presentation"><i data-i="back"></i><span>Exit</span><kbd>Esc</kbd></button></div>
+  <div class="presentNav">
+    <button id="presentBack" title="Previous slide (←)" aria-label="Previous slide"><i data-i="left"></i></button>
+    <span id="presentNumber" aria-live="polite"></span>
+    <button id="presentNext" title="Next slide (→)" aria-label="Next slide"><i data-i="right"></i></button>
+  </div>
+  <div>
+    <button id="presentPlay" aria-label="Play narration"></button>
+    <button id="presentText" title="Floating text (N)" aria-label="Floating text" aria-pressed="false" aria-keyshortcuts="N"><i data-i="book"></i><span>Text</span><kbd>N</kbd></button>
+    <button id="presentSearch" aria-label="Search slides" title="Search slides (/)"><i data-i="search"></i><span>Search</span><kbd>/</kbd></button>
+    <button id="presentTheme" aria-label="Reading theme" aria-keyshortcuts="Y" aria-haspopup="dialog"><i data-i="theme"></i></button>
+    <button id="presentFull" aria-label="Toggle full screen" title="Full screen (F)"><i data-i="full"></i></button>
+  </div>
+</nav>
+<footer>
+ <div class="transport">
+   <button id="replay" aria-label="Replay this step" title="Replay this step (R)"><i data-i="replay"></i></button>
+   <button id="play" class="play" title="Play narration (V)" aria-label="Play narration" aria-keyshortcuts="V Space"><i data-i="play"></i></button>
+ </div>
+ <div class="trackbox">
+  <div class="meta"><strong id="playing">Play narration</strong><kbd>V</kbd><span id="clock">0:00</span><span class="total">/ <span id="duration"></span></span></div>
+  <div class="scrub"><div id="marks"></div><input id="timeline" type="range" min="0" step="0.01" value="0" aria-label="Narration position"></div>
+ </div>
+ <div class="audioSettings">
+  <div class="language" role="group" aria-label="Narration language">
+    <button id="langEn" aria-pressed="true" title="English narration (L)" aria-keyshortcuts="L" aria-label="English narration">EN</button>
+    <button id="langZh" aria-pressed="false" lang="zh-CN" title="普通话讲解 (L)" aria-keyshortcuts="L" aria-label="中文讲解">中文</button>
+  </div>
+  <button id="captions" title="Hide narration text (C)" aria-label="Narration text" aria-pressed="true" aria-keyshortcuts="C"><span aria-hidden="true">CC</span></button>
+  <label class="speed" title="Narration speed"><select aria-label="Narration speed" id="speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select><i data-i="down"></i></label>
+  <button id="auto" role="switch" aria-checked="true" title="Automatically advance through steps and slides (A)"><span class="switch"></span><span>Auto-advance</span></button>
+  <button id="voice" title="Voice settings" aria-label="Voice settings"><i data-i="tune"></i></button>
+ </div>
+</footer>
+<audio id="recording" preload="metadata" @@mp3@@></audio>
+<audio id="standby" preload="metadata" @@zhMp3@@></audio>
+<script id="supplement" type="application/json">@@extraMp3@@</script>
+<dialog id="panel"><div class="dialog-head"><h2></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="dialog-body"></div></dialog>
+<dialog id="themeDialog" aria-labelledby="themeTitle">
+  <div class="dialog-head"><h2 id="themeTitle">Reading theme</h2><button id="themeClose" aria-label="Close theme picker" title="Close (Esc)"><i data-i="close"></i></button></div>
+  <span class="label" id="lightLabel">Light</span>
+  <div class="swatches" id="lightThemes" role="group" aria-labelledby="lightLabel"></div>
+  <span class="label" id="darkLabel">Dark</span>
+  <div class="swatches" id="darkThemes" role="group" aria-labelledby="darkLabel"></div>
+</dialog>
+<dialog id="searchDialog" aria-labelledby="searchTitle">
+  <div class="dialog-head"><h2 id="searchTitle">Find a slide</h2><button id="searchClose" aria-label="Close search" title="Close search (Esc)"><i data-i="close"></i></button></div>
+  <div class="queryBox"><i data-i="search"></i><input id="query" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus aria-label="Keyword or slide number" placeholder="Keyword or #number" aria-controls="results" aria-describedby="searchHint"></div>
+  <div class="matchRow">
+    <div role="group" aria-label="Keyword matching"><button id="prefix" aria-pressed="true">Prefix</button><button id="whole" aria-pressed="false">Whole word</button></div>
+    <span id="matchCount" role="status"></span>
+  </div>
+  <p id="searchHint">Type a keyword in English or Chinese, or jump to a slide with #1–5.</p>
+  <div id="results" role="group" aria-label="Matching slides"></div>
+  <div class="searchKeys"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>Enter</kbd> Go to slide <kbd>Esc</kbd> Close</div>
+</dialog>
+<div id="inkTool" hidden role="group" aria-label="Highlight and annotate">
+  <div class="inkActions">
+    <div id="inkColors" role="group" aria-label="Highlight color"></div>
+    <button id="inkNote" title="Add a note"><i data-i="note"></i>Note</button>
+    <button id="inkDelete" hidden aria-label="Remove highlight and note" title="Remove highlight and note"><i data-i="trash"></i></button>
+    <button id="inkClose" title="Dismiss (Esc)" aria-label="Dismiss"><i data-i="close"></i></button>
+  </div>
+  <div id="inkEditor" hidden>
+    <textarea id="noteBody" aria-label="Your note" placeholder="Write a note…" rows="3"></textarea>
+    <div><span id="inkStatus" role="status"></span><button id="inkDone">Done</button></div>
+  </div>
+</div>
+<aside hidden id="notebook" aria-labelledby="notesTitle">
+  <div class="dialog-head"><h2 id="notesTitle">Highlights &amp; notes</h2><button id="closeNotes" aria-label="Close notes"><i data-i="close"></i></button></div>
+  <p id="notesHint"></p>
+  <div id="entries"></div>
+</aside>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="dialog-head"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" aria-label="Close settings" title="Close (Esc)"><i data-i="close"></i></button></div>
+  <label class="settingsFind"><i data-i="search"></i><input type="search" id="settingsQuery" placeholder="Search all settings and plugin actions" aria-label="Search settings" autocomplete="off" spellcheck="false" autofocus></label>
+  <div id="settingCategories" role="group" aria-label="Settings categories"></div>
+  <div id="settingsList"></div>
+  <div id="settingsStatus" role="status"></div>
+</dialog>
+<div id="status" role="status"></div>
+<script id="data" type="application/json">@@data@@</script>
+<script>
+'use strict';
+@@script@@
+@@player@@
+</script>@@license@@</body></html>

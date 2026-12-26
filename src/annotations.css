@@ -1,0 +1,190 @@
+/* Persistent ink leaves the full line unobstructed for the spoken cue. */
+[data-color=Yellow]{--note-line:#e9af25}
+[data-color=Mint]{--note-line:#2cba8b}
+[data-color=Blue]{--note-line:#4699f3}
+[data-color=Rose]{--note-line:#ec719b}
+article .userMark,article .userMark[data-note],article .future .userMark,
+article .talking .userMark{
+ color:inherit;background:none;border:none;border-radius:1px;
+ box-shadow:inset 0 -0.18em color-mix(in srgb,var(--note-line) 67%,transparent)
+}
+article .userMark[data-note]{box-shadow:inset 0 -0.13em var(--note-line)}
+article .userMark.traced,article .userMark:hover{box-shadow:inset 0 -0.24em var(--note-line)}
+article .userMark:focus-visible{outline:2px solid var(--note-line)}
+article .userMark[data-note]:hover{box-shadow:inset 0 -0.24em var(--note-line)}
+article .future .userMark{opacity:.8}
+.byline .marginToggle{
+ padding:6px;gap:5px;font-size:13px;color:var(--teal);border-radius:6px
+}
+.byline .marginToggle span{color:inherit;font-weight:650;display:inline}
+.byline .marginToggle[aria-pressed=true],.byline .myNotes[aria-pressed=true]{
+ box-shadow:inset 0 0 0 1px var(--line);background:var(--pale)
+}
+.byline strong{white-space:normal;overflow-wrap:anywhere}
+.textTools{flex-wrap:wrap}
+.annotationSheet{position:relative;min-height:100%;width:100%}
+.annotationSheet article{margin:0;max-width:none;min-width:0;container-type:inline-size}
+.annotationSheet:not(.withMargin) :is(.marginLane,.marginLines){display:none}
+.annotationSheet.withMargin{
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(142px,34%,330px);
+ align-items:stretch
+}
+.withMargin article{align-self:start;padding-inline:clamp(16px,4%,54px)}
+.withMargin article .byline{gap:6px}
+.withMargin article .deep{margin-left:auto}
+.marginLane{
+ min-width:0;position:relative;border-left:1px solid var(--line);
+ background:color-mix(in srgb,var(--chrome) 60%,var(--paper));--gutter:10px
+}
+.marginTitle{
+ font:650 13px/1.4 var(--sans);color:var(--ink);
+ padding:17px var(--gutter) 13px;border-bottom:1px solid var(--line)
+}
+.marginHint{margin:16px var(--gutter);font:400 calc(14px * var(--note-scale))/1.48 var(--sans);color:var(--mid);overflow-wrap:anywhere}
+.marginLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.marginLines path{
+ fill:none;stroke:color-mix(in srgb,var(--note-line) 78%,var(--ink));
+ stroke-width:1.4;stroke-linecap:round;stroke-dasharray:1 4;opacity:.82
+}
+.marginLines:has(.traced) path:not(.traced){opacity:.18}
+.marginLines path.traced{opacity:1;stroke-width:2.2}
+.marginLane .marginCard.traced{outline:2px solid var(--note-line);outline-offset:1px}
+/* A single focused button per thread. Scroll length and font size are
+   independent of the article and the lecture player controls. */
+.marginLane .threadCard,#entries .threadCard{
+ display:block;background:var(--card);color:var(--ink);min-width:0;
+ white-space:normal;overflow-wrap:anywhere;text-align:left;letter-spacing:normal;
+ font:450 calc(15px * var(--note-scale))/1.43 var(--sans);
+ padding:12px;border:1px solid var(--line);border-radius:9px;
+ box-shadow:0 1px 2px #00000006;scrollbar-width:thin;scrollbar-color:var(--edge) transparent
+}
+.marginLane .marginCard{
+ position:absolute;left:var(--gutter);width:calc(100% - 2 * var(--gutter));
+ max-height:clamp(120px,28dvh,280px);overflow:auto;z-index:1
+}
+#entries .threadCard{margin:0 0 12px;max-height:clamp(150px,40dvh,380px);overflow:auto}
+.marginLane .threadCard:hover,#entries .threadCard:hover{
+ border-color:var(--edge);box-shadow:0 2px 10px #0001;background:var(--chrome);color:var(--ink)
+}
+.threadCard .notePlace,#entries .threadCard .notePlace{
+ font:600 12px/1.4 var(--sans);margin:0 0 8px;color:var(--mid);display:block;white-space:normal
+}
+.threadCard .quotedText,#entries .threadCard .quotedText{
+ display:-webkit-box;margin:0;border-left:3px solid var(--note-line);padding-left:8px;
+ -webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;
+ font:450 .92em/1.4 var(--sans);color:var(--mid)
+}
+.threadCard .noteLine,#entries .threadCard .noteLine{
+ display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 8px;
+ align-items:center;margin:12px 0 0;font:inherit;white-space:normal
+}
+.threadCard .avatar,#entries .threadCard .avatar{
+ background:#3866cc;color:white;display:grid;place-items:center;align-self:start;
+ width:24px;height:24px;border-radius:50%;font:600 12px/1 var(--sans);margin:0
+}
+.threadCard .noteAuthor,#entries .threadCard .noteAuthor{
+ display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin:0;
+ font:650 max(11px,.84em)/1.36 var(--sans);white-space:normal
+}
+.noteWhen{font-size:.93em;font-weight:400;color:var(--mid)}
+.threadCard .commentText,#entries .threadCard .commentText{
+ grid-column:2;display:block;white-space:pre-wrap;font:inherit;align-self:start;margin:0
+}
+#inkTool #noteBody{font-size:calc(16px * var(--note-scale))}
+#inkEditor .commentActions{margin:0 0 6px}
+#inkEditor .commentHistory{display:flex;overflow-x:auto;gap:4px;min-width:0}
+#inkEditor .commentActions button{padding:5px 8px;min-height:28px;font-size:12px}
+#inkEditor .commentActions button[aria-pressed=true]{background:var(--pale)}
+#inkEditor #inkReply{color:var(--teal);margin-left:auto}
+/* The notebook normally occupies the outer edge of the reading workspace.
+   On small screens it stays at the edge as an overlay. */
+body{--notes-width:clamp(266px,23vw,375px)}
+#notebook{
+ position:fixed;z-index:8;display:flex;flex-direction:column;align-items:stretch;
+ gap:0;padding:0;background:var(--chrome);color:var(--ink);border-left:1px solid var(--line);
+ right:0;top:var(--top);bottom:var(--bottom);width:min(var(--notes-width),100vw - 14px);
+ box-shadow:-4px 0 10px #00000006;overflow:auto;overscroll-behavior:contain
+}
+#notebook .dialog-head{
+ flex:none;margin:0;gap:5px;border-bottom:1px solid var(--line);
+ padding:12px 10px 12px 15px;user-select:none;-webkit-user-select:none;touch-action:none
+}
+#notesTitle{font:650 16px/1.25 var(--sans);letter-spacing:0;flex:1}
+#closeNotes{padding:5px}
+#notebook.docked .dialog-head>svg{display:none}
+#notebook:not(.docked){
+ --nw:min(354px,100vw - 16px);--nh:min(540px,75dvh,100dvh - 20px);
+ width:var(--nw);height:var(--nh);bottom:auto;right:auto;
+ left:clamp(8px,var(--notes-x,calc(100vw - var(--nw) - 18px)),100vw - var(--nw) - 8px);
+ top:clamp(8px,var(--notes-y,calc(var(--top) + 12px)),100dvh - var(--nh) - 8px);
+ border:1px solid var(--line);border-radius:13px;box-shadow:0 8px 34px #0002,0 2px 6px #0001
+}
+#notebook:not(.docked) .dialog-head{cursor:grab}
+#notebook:not(.docked) .dialog-head:active{cursor:grabbing}
+.notesTools{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 15px 8px}
+#notesDock{gap:6px;color:var(--teal);font-size:13px;padding:7px}
+#notesSize{font-size:12px;min-width:44px}
+#notesHint{margin:0;padding:4px 15px 13px;font-size:13px}
+#entries{flex:1;overflow:auto;min-height:85px;padding:5px 14px 14px;scrollbar-width:thin}
+@media(min-width:620px) and (min-height:480px){
+ body.withDock #reader{margin-right:var(--notes-width)}
+ body.withDock.presenting.floating .activePage .prose{
+  --fw:min(clamp(410px,36vw,590px),100vw - var(--notes-width) - 24px);
+  left:clamp(10px,var(--float-x,100vw),100vw - var(--notes-width) - var(--fw) - 10px)
+ }
+ body.withDock[data-pane=slide]:not(.presenting) #reader{margin-right:calc(var(--notes-width) + var(--rail))}
+ body.withDock[data-pane=slide] #restoreSplit{right:var(--notes-width)}
+ body.withDock #divider{left:calc((100vw - var(--notes-width)) * var(--split-fraction,.56))}
+}
+@media(min-width:620px) and (max-width:1000px) and (min-height:480px){
+ body.withDock[data-pane=both]:not(.presenting) section.page{
+  grid-template:clamp(202px,47dvh,430px) minmax(0,1fr) / minmax(0,1fr);background:var(--paper)
+ }
+ body.withDock[data-pane=both]:not(.presenting).book section.page{grid-template-rows:clamp(202px,47dvh,430px) auto}
+ body.withDock[data-pane=both]:not(.presenting) .stage{height:auto;align-self:stretch;position:static;max-height:none}
+ body.withDock[data-pane=both]:not(.presenting) .folio,
+ body.withDock[data-pane=both]:not(.presenting) .stepnav{height:44px}
+ body.withDock[data-pane=both]:not(.presenting) .narration{padding-block:6px;min-height:48px}
+ body.withDock #divider{display:none}
+}
+@media(max-width:619px),(max-height:479px){
+ #notebook{box-shadow:-4px 0 22px #0002}
+}
+@container(max-width:600px){
+ .byline .marginToggle span,.byline .myNotes span{display:none}
+ .marginLane{--gutter:7px}
+ .marginLane .threadCard{padding:9px}
+ .marginLane .threadCard .noteLine{grid-template-columns:20px minmax(0,1fr);gap:4px 5px}
+ .marginLane .threadCard .avatar{width:20px;height:20px;font-size:11px}
+ .marginLane .threadCard .commentText{grid-column:1/-1}
+}
+@container(max-width:460px){
+ .byline .deep svg{display:none}
+ .textTools{margin-left:0;gap:4px}
+ .byline .deep{font-size:11px;padding-inline:5px}
+ .byline strong{flex-basis:100%}
+ .withMargin article{padding-inline:10px 14px}
+ .marginLane{--gutter:5px}
+ .marginLane .threadCard{padding:8px}
+ .annotationSheet.withMargin{grid-template-columns:minmax(0,1fr) max(120px,36%)}
+ .marginTitle{font-size:12px}
+ article summary,article .return{gap:5px;white-space:normal;font-size:13px;padding-inline:0}
+ article summary svg{width:14px}
+ article .katex{overflow-wrap:anywhere}
+}
+@container(max-width:295px){
+ .byline .sizeTools button{padding-inline:4px}
+ .byline .sizeReset{min-width:36px;font-size:11px}
+ .byline .marginToggle,.byline .myNotes{padding:5px}
+ .byline .deep{margin-inline:0}
+ article summary{overflow-wrap:anywhere}
+ article summary span{display:none}
+}
+@container(max-width:340px){
+ .annotationSheet.withMargin{grid-template-columns:minmax(0,1fr) 112px}
+ .withMargin article{padding-inline:9px 12px}
+ .marginLane .threadCard{padding:6px}
+ .marginLane .threadCard .noteLine{grid-template-columns:minmax(0,1fr)}
+ .marginLane .threadCard .avatar{display:none}
+ .marginLane .threadCard .commentText{grid-column:1}
+}
