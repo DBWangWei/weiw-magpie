@@ -35,7 +35,7 @@ document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i
 const timeString=t=>Math.floor(Math.round(t)/60)+':'+String(Math.round(t)%60).padStart(2,'0')
 const pad=n=>String(n).padStart(2,'0')
 const nodes=[],byID={},allSteps=[]
-let current,idx=0,pos=0,playing=false,auto=true,book=false,mode=hasRecordings?'recorded':'device',rate=1,finished=false
+let current,idx=0,pos=0,playing=false,auto=true,book=false,mode=speechToken?'cached':hasRecordings?'recorded':'device',rate=1,finished=false
 let extra=null
 let pausedForStep=false,highlight=null,statusTimer,loop,sequence=0,spokenStart=0,utterance
 function message(s){
@@ -107,7 +107,7 @@ function prose(p){
      block.title='Listen to the advanced explanation'
      block.classList.add('cue','reading')
      const start=()=>{
-       if(language==='en'&&!synth){message('The optional English readings require browser speech.');return}
+       if(language==='en'&&!synth&&mode!=='cached'){message('The optional English readings require browser speech.');return}
        if(playing)pause()
        if(current!==p){activate(p);idx=p.steps[p.step].first;pos=times[idx];paintTime(pos)}
        stop();extra={p,tab,blocks,n,offset:0};play()
@@ -323,19 +323,20 @@ function locate(n,native=false){
    else bringIntoView(nodes[n],p)
  }
  window.ReaderPlugins?.syncLesson()
- if(playing&&mode==='recorded')light(nodes[n])
+ if(playing&&playbackSource()==='recorded'&&!cachedPlayer.has(n))light(nodes[n])
 }
 let pendingSeek=null
 function stop(){
- sequence++;pendingSeek=null;cancelAnimationFrame(loop);audio.pause()
+ sequence++;pendingSeek=null;cancelAnimationFrame(loop);audio.pause();cachedPlayer.reset()
  if(extraAudio){extraAudio.pause();extraAudio.onended=null;extraAudio=null}
  if(utterance){utterance=null;synth?.cancel()}
  playing=false;light(null)
 }
 function pause(){
+ if(playbackSource()==='cached')cachedPlayer.position()
  if(extra&&extraAudio)extra.offset=extraAudio.currentTime
- if(!extra&&playing&&mode==='recorded'&&!audio.seeking&&pendingSeek===null)pos=audio.currentTime
- if(!extra&&playing&&mode==='device')pos=times[idx]
+ if(!extra&&playing&&playbackSource()==='recorded'&&!audio.seeking&&pendingSeek===null)pos=audio.currentTime
+ if(!extra&&playing&&playbackSource()==='device')pos=times[idx]
  stop();paintTime(pos);label()
 }
 function jump(n,start=false,native=false,offset=times[n]){
@@ -350,7 +351,7 @@ function hold(){
  stop();pos=times[idx+1];pausedForStep=true;paintTime(pos);label()
 }
 function tick(){
- if(extra||!playing||mode!=='recorded'||audio.seeking)return
+ if(extra||!playing||playbackSource()!=='recorded'||audio.seeking)return
  // WebKit may finish a previous seek after another arrow press. Drain
  // that seek before moving the clock or reading the intermediate cue.
  if(pendingSeek!==null){
@@ -365,6 +366,10 @@ function tick(){
    const boundary=allSteps.find(first=>first>idx)
    if(!auto&&boundary!==undefined&&n>=boundary){idx=boundary-1;hold();return}
    locate(n)
+   if(mode==='cached'&&cachedPlayer.has(n)){
+     audio.pause();cancelAnimationFrame(loop);light(null)
+     pos=times[n];paintTime(pos);cachedPlayer.start();return
+   }
  }
  paintTime(pos)
  if(audio.ended||pos>=duration){complete();return}
@@ -375,7 +380,12 @@ function voices(lang=language){
  const list=(synth?.getVoices()||[]).filter(v=>match.test(v.lang)&&!/^zh[-_](?:HK|MO)/i.test(v.lang))
  const rank=v=>lang==='zh'?
     (/Ting.?ting|婷婷|Xiaoxiao|晓晓|Xiaoyi|Huihui|Yaoyao|Meijia|Mei-Jia|美佳|female/i.test(v.name)?0:2)+(/TW|Hant/i.test(v.lang)?1:0)
-    :/Samantha|Serena|Karen|Moira|Victoria|Fiona|Zira|Aria|Jenny|Ava|Sonia|Hazel|female|Google UK English Female/i.test(v.name)?0:1
+    :englishRank(v)
+ function englishRank(v){
+   const australian=/^en[-_]AU\b/i.test(v.lang)
+   const female=/Samantha|Serena|Karen|Moira|Victoria|Fiona|Zira|Aria|Jenny|Ava|Sonia|Hazel|Natasha|Catherine|Matilda|female/i.test(v.name)
+   return female?(australian?0:1):(australian?2:3)
+ }
  return list.sort((a,b)=>rank(a)-rank(b))
 }
 function endReading(){
@@ -384,12 +394,12 @@ function endReading(){
 }
 function nextExtra(){
  if(auto&&extra.n+1<extra.blocks.length){
-   extra.n++;extra.offset=0;light(null);playExtra()
+   extra.n++;extra.offset=0;light(null);showText();playLine()
  }else endReading()
 }
 function playExtra(){
  showText()
- if(language!=='zh'||mode==='device'){speak();return}
+ if(language!=='zh'||playbackSource()==='device'){speak();return}
  extraClips??=JSON.parse($('supplement').textContent)
  const token=sequence,index=extra.tab.firstExtra+extra.n
  if(!extraClips[index]){speak();return}
@@ -434,23 +444,29 @@ function speak(){
  u.onend=()=>{
    if(token!==sequence)return
    utterance=null
-   if(extra){
-     nextExtra()
-     return
-   }
-   if(n+1===cues.length){complete();return}
-   if(!auto&&allSteps.includes(n+1)){hold();return}
-   light(null);idx++;pos=times[idx];locate(idx);speak()
+   nextSpokenCue()
  }
  synth.speak(u)
 }
+function nextSpokenCue(){
+ if(extra){nextExtra();return}
+ if(idx+1===cues.length){complete();return}
+ if(!auto&&allSteps.includes(idx+1)){hold();return}
+ light(null);idx++;pos=times[idx];locate(idx);playLine()
+}
 function play(){
  if(playing)return
- if(extra){playing=true;label();playExtra();return}
- if(finished)jump(0)
- if(pausedForStep)jump(idx+1)
- playing=true;label()
- if(mode==='device'){speak();return}
+ if(!extra&&finished)jump(0)
+ if(!extra&&pausedForStep)jump(idx+1)
+ playing=true;label();playLine()
+}
+function playLine(){
+ if(mode==='cached')cachedPlayer.start()
+ else playOriginal()
+}
+function playOriginal(){
+ if(extra){playExtra();return}
+ if(playbackSource()==='device'){speak();return}
  const token=sequence
  audio.playbackRate=rate
  if(audio.seeking)pendingSeek=pos
@@ -461,13 +477,15 @@ function play(){
  }).catch(()=>{
    if(token!==sequence)return
    if(!synth){pause();message('Audio unavailable on this device.');return}
-   mode='device';message('Recording unavailable. Using browser speech.');speak()
+   if(mode==='cached')cachedPlayer.useDevice()
+   else mode='device'
+   message('Recording unavailable. Using browser speech.');speak()
  })
 }
 function toggle(){if(playing)pause();else play()}
 for(const track of Object.values(tracks)){
  track.ontimeupdate=track.onseeked=()=>{if(track===audio)tick()}
- track.onended=()=>{if(track===audio&&!extra&&playing&&mode==='recorded'&&track.ended)complete()}
+ track.onended=()=>{if(track===audio&&!extra&&playing&&playbackSource()==='recorded'&&track.ended)complete()}
 }
 $('play').onclick=toggle
 $('replay').onclick=()=>{if(extra){stop();extra.offset=0;play()}else jump(current.steps[current.step].first,true)}
@@ -475,9 +493,10 @@ function setAuto(value){auto=value;$('auto').setAttribute('aria-checked',auto);s
 $('auto').onclick=()=>{setAuto(!auto);message(auto?'Continuous narration':'Narration will pause after each step.')}
 $('speed').onchange=e=>{
  rate=Number(e.target.value);audio.playbackRate=rate;savePreferences()
- if(extraAudio)extraAudio.playbackRate=rate
+ if(playbackSource()==='cached')cachedPlayer.setRate(rate)
+ else if(extraAudio)extraAudio.playbackRate=rate
  else if(playing&&extra){stop();play()}
- else if(playing&&mode==='device')jump(idx,true)
+ else if(playing&&playbackSource()==='device')jump(idx,true)
 }
 let scrubPlay=false
 $('timeline').oninput=e=>{
@@ -519,10 +538,22 @@ function closePicker(picker,button){
 }
 /* workspace */
 $('close').onclick=()=>dialog.close()
-dialog.onclick=e=>{if(e.target===dialog&&e.target===document.elementFromPoint(e.clientX,e.clientY)){
- const r=dialog.getBoundingClientRect()
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
-}}
+const about=$('aboutDialog')
+about.querySelector('.about-icon').src=$('brandIcon').src
+$('aboutButton').onclick=()=>{
+ dismissInk()
+ about.showModal()
+ about.scrollTop=0
+}
+$('aboutClose').onclick=()=>about.close()
+about.onclose=()=>$('aboutButton').focus({preventScroll:true})
+for(const popup of [dialog,about]){
+ popup.onclick=e=>{
+   if(e.target!==popup)return
+   const r=popup.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)popup.close()
+ }
+}
 $('outline').onclick=()=>{
  panel('The greedy guarantee',pages.map(p=>'<button '+(p===current?'aria-current="page"':'')+'><span class="label">'+pad(p.i+1)+'</span>'+p.name+'<small>Slide '+Number(p.id.slice(1))+'</small></button>').join(''))
  body.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{dialog.close();pageTo(i)})
@@ -543,6 +574,13 @@ $('voice').onclick=()=>{
  const guidance=hasRecordings?'Both main recordings work offline. Advanced readings use browser speech when a clip is unavailable.':'Choose a browser voice for this language. For offline listening, install a local voice. Playback times are approximate.'
  panel(name+' narration','<button id="recorded">Embedded recording</button><button id="device">Browser speech</button><select aria-label="'+name+' browser voice" id="voices"></select><p>'+guidance+'</p><p>Switch languages with <kbd>L</kbd> to hear the current passage from its start. Use <kbd>C</kbd> to show or hide the narration text.</p>')
  $('recorded').hidden=!hasRecordings
+ const sources=['recorded','device']
+ if(speechToken){
+   const cached=settingsElement('button','','Saved Doubao audio first')
+   cached.id='cached'
+   $('recorded').before(cached)
+   sources.unshift('cached')
+ }
  const list=$('voices')
  function refresh(){
    const vs=voices()
@@ -550,9 +588,9 @@ $('voice').onclick=()=>{
    if(vs.some(v=>v.name===voiceNames[language]))list.value=voiceNames[language]
    list.hidden=!vs.length
    $('device').disabled=!synth||(!vs.length&&synth.getVoices().length>0)
-   for(const m of ['recorded','device'])$(m).toggleAttribute('aria-current',mode===m)
+   for(const m of sources)$(m).toggleAttribute('aria-current',mode===m)
  }
- for(const m of ['recorded','device'])$(m).onclick=()=>{mode=m;pos=times[idx];pausedForStep=finished=false;paintTime(pos);refresh();label();savePreferences()}
+ for(const m of sources)$(m).onclick=()=>{mode=m;pos=times[idx];pausedForStep=finished=false;paintTime(pos);refresh();label();savePreferences()}
  list.onchange=()=>{voiceNames[language]=list.value;savePreferences()};refresh()
  const all=settingsElement('button','','All narration settings')
  all.onclick=()=>{dialog.close();openSettings('audio')}

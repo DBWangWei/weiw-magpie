@@ -13,7 +13,7 @@ for(const engine of [chromium,webkit]){
     await page.addInitScript(()=>{
       window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}}
       Object.defineProperty(window,'speechSynthesis',{value:{
-        getVoices:()=>[{name:'Samantha',lang:'en-US'},{name:'Tingting',lang:'zh-CN'}],
+        getVoices:()=>[{name:'Samantha',lang:'en-US'},{name:'Karen',lang:'en-AU'},{name:'Tingting',lang:'zh-CN'}],
         speak(u){window.spoken=u;u.onstart()},
         cancel(){window.spoken=null}
       }})
@@ -28,7 +28,7 @@ for(const engine of [chromium,webkit]){
       highlighted:current.slide.querySelectorAll('[data-speaking]').length>0 &&
         !!current.prose.shadowRoot.querySelector('.talking')
     }))
-    const en={language:'en-US',matched:true,highlighted:true}
+    const en={language:'en-AU',matched:true,highlighted:true}
     const zh={...en,language:'zh-CN'}
     assert.equal(await page.locator('.brand img').evaluate(i=>i.naturalWidth),256)
     await press('v')

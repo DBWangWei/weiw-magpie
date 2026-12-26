@@ -29,6 +29,10 @@ npm run build -- --audio ./audio
 
 Open `dist/magpie.html`. Mandarin advanced paragraphs can also use `extra-0.mp3` through `extra-19.mp3` in page, tab and paragraph order. Missing advanced clips use browser speech. The audio directory and recorded build are ignored by Git. Anyone with the recorded HTML can extract its audio.
 
+### Optional local speech cache
+
+Give each lesson a distinct, stable `magpie-course` meta value in [the template](../src/shell.html). Retain it through revisions and renames so pins and cleanup stay attached to the lesson. The local server derives the spoken text from the built lesson. Main passages use their cue index. Advanced passages follow those indices in page, tab and paragraph order. Text and synthesis settings determine audio reuse independently of the course ID. Set `MAGPIE_DATA_DIR` to change the parent directory of the local cache. Keep the directory private, as recordings may contain unpublished material.
+
 ## Check changes
 
 `npm test` covers the model, scheduling, concept relationships, quotation anchors, SQLite and activity tracking. Install the browsers with `npx playwright install chromium webkit` and run `npm run test:browser` to exercise the finished reader. The suite supplies deterministic speech callbacks for highlight checks. Listen with your own installed voices to judge pronunciation and pacing.

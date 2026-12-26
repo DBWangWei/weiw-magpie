@@ -31,6 +31,7 @@
 :root{
   --ink:var(--text);--paper:var(--page);--teal:var(--accent);
   --line:color-mix(in srgb,var(--text) 21%,var(--page));
+  --popup-border:1px solid color-mix(in srgb,var(--text) 60%,var(--chrome));
   --edge:color-mix(in srgb,var(--text) 43%,var(--page));
   --pale:color-mix(in srgb,var(--accent) 10%,var(--page));
   --hover:color-mix(in srgb,var(--accent) 16%,var(--page));
@@ -39,8 +40,7 @@
 :root[data-theme=mocha],:root[data-theme=nord],:root[data-theme=solar-dark]{
   --data-teal:#57cbbb;--marked:#f2cf87;--mark-text:#282021
 }
-.brand path{stroke:var(--accent)}
-.brand g{stroke:var(--text);fill:var(--chrome)}
+
 dialog,option{background:var(--chrome);color:var(--ink)}
 ::selection{color:var(--page);background:var(--accent)}
 #theme{gap:6px;font-size:14px}
@@ -66,7 +66,7 @@ dialog,option{background:var(--chrome);color:var(--ink)}
 .sample::after{content:'';background:var(--accent);width:7px;height:7px;border-radius:100%;margin-top:15px}
 .swatches button small{font-size:12px;font-weight:500;display:block;padding-bottom:2px}
 @media(max-width:1150px){#theme span{display:none}}
-@media(max-width:635px){.brand div{display:none}}
+
 @media(max-width:355px){.utilities button,.modes button{padding:5px}}
 @media(max-width:530px),(max-height:540px){
   #themeDialog{padding:14px 16px 18px;max-height:95dvh}

@@ -37,6 +37,7 @@ function restorePreferences(){
  if(p.language==='zh')setLanguage('zh')
  for(const lang of ['en','zh'])if(typeof p.voiceNames?.[lang]==='string')voiceNames[lang]=p.voiceNames[lang]
  if(p.mode==='device'&&synth)mode='device'
+ if(p.mode==='recorded'&&hasRecordings)mode='recorded'
  setRate(p.rate)
  if(p.auto===false)setAuto(false)
  if(p.captions===false)$('captions').click()
@@ -86,9 +87,11 @@ function preferences(){
   audio:[
    {id:'language',label:'Narration language',type:'select',options:options([['en','English'],['zh','中文 · Mandarin']]),value:language,apply:setLanguage},
    {id:'rate',label:'Voice speed',description:'Playback rate for recordings and browser speech.',type:'select',value:rate,options:options([...$('speed').options].map(o=>[Number(o.value),o.text])),apply:setRate},
-   {id:'mode',label:'Voice source',description:hasRecordings?'Embedded recordings work offline.':'Install a local voice for offline listening. Playback times are approximate.',type:'select',
-     value:mode,options:options([...(hasRecordings?[['recorded','Embedded recording']]:[]),...(synth||!hasRecordings?[['device','Browser speech']]:[])]),apply:v=>updateSpeech(()=>mode=v)},
+   {id:'mode',label:'Voice source',description:speechToken?'Saved Doubao audio plays first when selected. Missing clips use the embedded recording or browser voice. Playback never sends text.':hasRecordings?'Embedded recordings work offline.':'Install a local voice for offline listening. Playback times are approximate.',type:'select',
+     value:mode,options:options([...(speechToken?[['cached','Saved Doubao audio first']]:[]),...(hasRecordings?[['recorded','Embedded recording']]:[]),...(synth||!hasRecordings?[['device','Browser speech']]:[])]),apply:v=>updateSpeech(()=>mode=v)},
    voicePreference('en'),voicePreference('zh'),
+   {id:'doubao',label:'Doubao speech · 豆包语音',type:'panel',render:speechSettings,
+     keywords:'voice TTS narrator engine account Keychain password secure credentials native remove test connection 账户 账号 密钥 钥匙串 API key Volcengine billing top up Australian Chinese Mandarin Dongbei 东北话 普通话 女声 火山引擎 充值 开通 audio cache storage save pin clear disk generate prepare 本机 缓存 容量 清理 固定 生成'},
    {id:'auto',label:'Auto-advance',description:'Continue across steps and slides while playing.',...yesNo,value:auto,apply:setAuto},
    {id:'captions',label:'Show narration text',description:'Display captions under the slide. Toggle with C.',...yesNo,value:captions,apply:v=>{if(v!==captions)$('captions').click()}},
    {id:'captionSize',label:'Caption text size',description:'Adjust the narration text independently.',...percent,value:captionSize,apply:setCaptionSize}
@@ -111,7 +114,9 @@ function preferences(){
 }
 function prefsStatus(text){
  if(!text){
-   try{localStorage.getItem(themeStorage);text='Changes save automatically in this browser.'}
+   try{localStorage.getItem(themeStorage);text=speechToken&&$('doubaoSettings')?
+     'Voice choices save in this browser. Audio cache settings apply across local lessons.':
+     'Changes save automatically in this browser.'}
    catch{text='Browser storage is unavailable. Changes last for this session.'}
  }
  $('settingsStatus').textContent=text
@@ -123,6 +128,7 @@ function settingsElement(tag,className,text){
  return el
 }
 function displaySetting(s){
+ if(s.type==='panel')return s.render()
  if(s.type==='action'){
    const action=settingsElement('button','prefCommand',s.label)
    if(s.shortcut)action.append(settingsElement('kbd','',s.shortcut))
@@ -179,6 +185,7 @@ function displaySetting(s){
 function renderSettings(){
  const tokens=prefsQuery.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
  const list=$('settingsList')
+ stopSample()
  list.replaceChildren()
  for(const b of $('settingCategories').children)b.setAttribute('aria-pressed',!tokens.length&&b.dataset.category===category)
  for(const [id,items] of Object.entries(preferences())){
@@ -207,18 +214,19 @@ function openSettings(group='reading'){
  prefsQuery.focus({preventScroll:true})
 }
 function closeSettings(){
+ stopSample()
  document.activeElement?.blur()
  closePicker(prefsDialog,presenting?'presentText':'settings')
 }
 for(const [id,label] of Object.entries(categories)){
  const button=settingsElement('button','',label)
  button.dataset.category=id
- button.onclick=()=>{category=id;prefsQuery.value='';renderSettings()}
+ button.onclick=()=>{category=id;prefsQuery.value='';renderSettings();prefsStatus()}
  $('settingCategories').append(button)
 }
 $('settings').onclick=()=>openSettings()
 $('settingsClose').onclick=closeSettings
-prefsQuery.oninput=renderSettings
+prefsQuery.oninput=()=>{renderSettings();prefsStatus()}
 prefsDialog.oncancel=e=>{e.preventDefault();closeSettings()}
 prefsDialog.onclick=e=>{
  if(e.target!==prefsDialog)return

@@ -2,8 +2,7 @@
 /* Extension-owned chrome. Use the reader's type and contrast tokens in every palette. */
 #fcOpen{padding:7px;gap:5px;min-height:34px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--teal);background:var(--pale)}
 #fcOpen span:empty{display:none}
-header #pluginBar:has(>[data-plugin=flashcards]:last-child){max-width:none;overflow:visible}
-#fcPanel{padding:0;width:min(730px,calc(100vw - 22px));max-width:none;height:min(750px,92dvh);max-height:96dvh;background:var(--chrome);color:var(--ink);border:1px solid var(--line);font:15px/1.5 var(--sans);overflow:hidden}
+#fcPanel{padding:0;width:min(730px,calc(100vw - 22px));max-width:none;height:min(750px,92dvh);max-height:96dvh;background:var(--chrome);color:var(--ink);font:15px/1.5 var(--sans);overflow:hidden}
 #fcPanel[open]{display:flex;flex-direction:column}
 #fcPanel *{min-width:0;overflow-wrap:anywhere}
 #fcPanel button{flex-shrink:0;white-space:normal;font-size:14px}
@@ -114,5 +113,5 @@ header #pluginBar:has(>[data-plugin=flashcards]:last-child){max-width:none;overf
 #fcPanel .fcForecast{padding:14px 0;margin:1em 0;border-block:1px solid var(--line)}
 #fcPanel .fcForecast svg{max-width:520px;width:100%;font:12px var(--sans);fill:var(--mid);margin:7px auto}
 
-#fcOffer{position:fixed;top:calc(var(--top) + 8px);right:11px;z-index:9;display:flex;align-items:center;flex-wrap:wrap;gap:7px;max-width:calc(100vw - 22px);border:1px solid var(--line);padding:10px 13px;background:var(--chrome);box-shadow:0 8px 30px #20160924;border-radius:12px}
+#fcOffer{position:fixed;top:calc(var(--top) + 8px);right:11px;z-index:9;display:flex;align-items:center;flex-wrap:wrap;gap:7px;max-width:calc(100vw - 22px);border:var(--popup-border);padding:10px 13px;background:var(--chrome);box-shadow:0 8px 30px #20160924;border-radius:12px}
 #fcOffer .fcMain{background:var(--teal);color:var(--chrome)}

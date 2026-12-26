@@ -117,7 +117,7 @@ body{--notes-width:clamp(266px,23vw,375px)}
  width:var(--nw);height:var(--nh);bottom:auto;right:auto;
  left:clamp(8px,var(--notes-x,calc(100vw - var(--nw) - 18px)),100vw - var(--nw) - 8px);
  top:clamp(8px,var(--notes-y,calc(var(--top) + 12px)),100dvh - var(--nh) - 8px);
- border:1px solid var(--line);border-radius:13px;box-shadow:0 8px 34px #0002,0 2px 6px #0001
+ border:var(--popup-border);border-radius:13px;box-shadow:0 8px 34px #0002,0 2px 6px #0001
 }
 #notebook:not(.docked) .dialog-head{cursor:grab}
 #notebook:not(.docked) .dialog-head:active{cursor:grabbing}

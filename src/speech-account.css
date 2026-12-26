@@ -1,0 +1,30 @@
+#doubaoSettings #doubaoAccount{font-weight:650;color:var(--teal);gap:5px}
+#accountDialog{
+ width:min(520px,100vw - 24px);max-width:none;max-height:92dvh;overscroll-behavior:contain;
+ padding:clamp(16px,4vw,26px);font:15px/1.5 var(--sans);overflow-wrap:anywhere
+}
+#accountDialog .dialog-head{align-items:flex-start;gap:10px}
+.accountKicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+#accountTitle{font:600 29px/1.15 var(--serif);letter-spacing:-.03em;margin:6px 0 0}
+#accountClose{flex:none;border-radius:50%;border:1px solid var(--edge);width:34px;height:34px;padding:0}
+.accountCard{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);padding:16px;border-radius:12px}
+.accountCard svg{color:var(--teal);flex:none}
+#accountDescription{font-size:14px;color:var(--mid);margin:4px 0 0;overflow-wrap:anywhere}
+#accountHelp{margin:14px 0 18px}
+.accountActions,.accountLinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.accountActions button{font-size:14px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--chrome)}
+.accountActions button:enabled:hover{background:var(--hover)}
+#accountDialog :is(#accountEdit,#accountConfirm):enabled{background:var(--accent);color:var(--card)}
+#accountDialog :is(#accountEdit,#accountConfirm):enabled:hover{filter:brightness(1.1)}
+#accountRemove{color:var(--hot)}
+#accountChallenge{background:var(--paper);padding:14px;border:1px solid var(--line);border-radius:10px;margin-top:14px}
+#accountChallenge p{margin:0 0 10px}
+#accountFeedback:not(:empty){margin-top:14px;color:var(--teal);font-weight:600}
+.accountLinks{border-top:1px solid var(--line);padding-top:14px;margin-top:20px;gap:6px 16px}
+.accountLinks a{font-size:14px;color:var(--teal);text-underline-offset:3px}
+@media(max-width:460px){
+ .accountActions button{flex:auto}
+ #accountTitle{font-size:25px}
+ .accountCard{padding:12px;gap:8px}
+ #accountDialog{font-size:14px}
+}

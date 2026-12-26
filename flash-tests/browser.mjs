@@ -122,6 +122,7 @@ async function run(engine,hosted){
 for(const engine of Object.keys(engines))for(const hosted of [false,true])await run(engine,hosted)
 
 async function selectText(page,block,phrase){
+  await page.evaluate(()=>document.fonts.ready)
   await block.scrollIntoViewIfNeeded()
   const [a,b]=await block.evaluate((el,text)=>{
     const start=el.textContent.indexOf(text)
@@ -147,4 +148,7 @@ async function selectText(page,block,phrase){
   try{await page.mouse.move(...b,{steps:8})}
   finally{await page.mouse.up()}
   await page.locator('#inkTool').waitFor()
+  // WebKit can show the toolbar for an intermediate mousemove before the
+  // reader's animation frame has captured the final pointerup selection.
+  await page.waitForFunction(text=>inkSelection?.entry.quote===text,phrase)
 }

@@ -12,7 +12,6 @@
   .utilities button{padding:8px}
   .paneTools button{padding:6px}
   .paneTools{margin-right:3px}
-  .brand{font-size:21px;gap:9px}
   .modes button{padding-inline:10px}
 }
 @media(max-width:1020px){
@@ -24,20 +23,16 @@
   header{padding:0 12px}
   .utilities button{padding:7px}
   .paneTools button{padding:5px}
-  .brand{font-size:19px}
   .pager .zoom span{display:none}
 }
 @media(max-width:555px){
   header{padding-inline:9px;gap:4px}
-  .brand div{display:none}
-  .brand img{display:block;width:30px}
   .modes{margin-left:0}
   .utilities{margin-left:auto}
   .modes button,.utilities button{padding:6px}
   .paneTools button{padding:5px}
 }
 @media(max-width:380px){
-  header .brand{display:none}
   header{padding-inline:6px}
   .utilities,.paneTools{gap:0}
   .paneTools button{font-size:12px}

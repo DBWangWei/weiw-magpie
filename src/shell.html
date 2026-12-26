@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Study greedy selection with interactive slides, English and Mandarin narration, notes and spaced flashcards.">
 <meta name="reader-library" content="">
+<meta name="magpie-course" content="greedy-demo">
 <meta name="theme-color" content="#fcf4e5">
 <script>
 const themeStorage='weiw-magpie.theme'
@@ -18,7 +19,11 @@ try{
 <style id="common">@@commonCSS@@</style><style id="ui">@@css@@</style><style>@@themes@@</style></head>
 <body data-pane="both">
 <header>
-  <div class="brand"><img width="40" height="40" alt="" src="data:image/png;base64,@@icon@@"><div>Magpie</div></div>
+  <button type="button" class="brand" id="aboutButton" title="About Magpie" aria-label="About Magpie" aria-haspopup="dialog" aria-controls="aboutDialog">
+    <img id="brandIcon" width="40" height="40" alt="" src="data:image/png;base64,@@icon@@">
+    <span class="wordmark">Magpie</span>
+    <span class="aboutLabel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1m-1-9v.5"/></svg><span>About</span></span>
+  </button>
   <div id="pluginBar" role="group" aria-label="Study tools"></div>
   <div class="modes" role="group" aria-label="Reading mode"><button id="focus" aria-pressed="true" title="One slide at a time (M)" aria-label="Guided"><i data-i="slide"></i><span>Guided</span></button><button id="book" aria-pressed="false" title="Continuous textbook (M)" aria-label="Textbook"><i data-i="book"></i><span>Textbook</span></button></div>
   <div class="utilities">
@@ -76,6 +81,23 @@ try{
 <audio id="recording" preload="metadata" @@mp3@@></audio>
 <audio id="standby" preload="metadata" @@zhMp3@@></audio>
 <script id="supplement" type="application/json">@@extraMp3@@</script>
+<dialog id="aboutDialog" aria-labelledby="aboutHeading">
+  <div class="dialog-head">
+    <div>
+      <div class="aboutLabelText">Bilingual slide reader</div>
+      <h2 id="aboutHeading">About Magpie</h2>
+    </div>
+    <button id="aboutClose" aria-label="Close About Magpie" title="Close (Esc)" autofocus><i data-i="close"></i></button>
+  </div>
+  <div class="aboutContent">
+    <img class="about-icon" width="160" height="160" alt="Two magpie feathers and two smooth stones form the letter M">
+    <div class="aboutLabelText">Version @@version@@</div>
+    <p>Read a slide alongside its explanation. Click a passage to hear it in English or Mandarin. The highlights follow the narration in both panes.</p>
+    <p>Select a phrase to add a note or make a flashcard. Press <kbd>Shift</kbd> + <kbd>K</kbd> to review cards when they’re due.</p>
+    <p class="aboutRepo"><span class="aboutLabelText">GitHub repository</span><br><a href="https://github.com/DBWangWei/weiw-magpie" target="_blank" rel="noopener noreferrer">https://github.com/DBWangWei/weiw-magpie</a></p>
+    <div class="aboutCredits"><span>Author · Wei Wang</span><span>Development support · Codex</span></div>
+  </div>
+</dialog>
 <dialog id="panel"><div class="dialog-head"><h2></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="dialog-body"></div></dialog>
 <dialog id="themeDialog" aria-labelledby="themeTitle">
   <div class="dialog-head"><h2 id="themeTitle">Reading theme</h2><button id="themeClose" aria-label="Close theme picker" title="Close (Esc)"><i data-i="close"></i></button></div>

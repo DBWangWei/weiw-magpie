@@ -89,12 +89,15 @@ const data=JSON.stringify({pages,cues,slides,slideCSS:read('demo.css'),times,tim
 const flash=buildSync({absWorkingDir:import.meta.dirname,entryPoints:['flashcards/plugin.mjs'],bundle:true,write:false,format:'iife',target:'es2022',charset:'utf8'}).outputFiles[0].text
 const workspace=combine(['workspace.js','search.js','themes.js','study.js','notes.js'])
 const player=[
+  read('speech-player.js'),
   read('reader.js').replace('/* workspace */',()=>workspace),
-  combine(['flashcards/host.js','plugins.js','pomodoro.js','settings.js','activity.js','awards.js','medal.js','progress.js']),
+  combine(['flashcards/host.js','plugins.js','pomodoro.js','speech-account.js','speech-settings.js','settings.js','activity.js','awards.js','medal.js','progress.js']),
   ';'+flash
 ].join('\n')
 const css=combine(['style.css','workspace.css','study.css','annotations.css','plugins.css','settings.css','progress.css','flashcards/style.css'])
-const fields={commonCSS,css,themes:read('themes.css'),script,data,player,license,
+const fields={commonCSS,css,themes:combine(['themes.css','about.css','speech-account.css','speech-settings.css']),script,data,player,license,
+  // Show 0.1 for a .0 release and keep later patch or prerelease numbers intact.
+  version:JSON.parse(read('../package.json')).version.replace(/^(\d+\.\d+)\.0$/, '$1'),
   icon:encode('../assets/magpie-icon.png'),favicon:encode('../assets/magpie-48.png'),
   mp3:recording('en'),zhMp3:recording('zh'),extraMp3}
 const html=read('shell.html').replace(/@@(\w+)@@/g,(_,key)=>{

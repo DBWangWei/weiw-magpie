@@ -2,7 +2,7 @@
   <img src="assets/magpie-icon.png" width="124" height="124" alt="Two blue magpie feathers and two river stones form an M">
 </p>
 
-<h1 align="center">weiw-magpie</h1>
+<h1 align="center">weiw-magpie 0.1</h1>
 
 <p align="center">
   Read a slide, hear the explanation in English or Mandarin, and practice the idea later.
@@ -27,6 +27,16 @@ Save [index.html](https://raw.githubusercontent.com/DBWangWei/weiw-magpie/main/i
 - Drag the divider, choose **Slides only** or **Text only**, and click **Both** to restore the split. In presentation mode, **N** opens the matching text over the slide.
 - Select a phrase to highlight it in one of four colors, add a note or create a flashcard. **B** shows conversations in the margin. **H** opens the dockable notebook.
 - Try **Shift+K** for practice. The lesson has 24 cards. In **Flashcards → Library**, add the five-card search workshop to explore the same idea in a different field.
+
+Click the feather-and-stone M at the top left to open [About Magpie](docs/about.png). The panel includes the version, credits and project link.
+
+### Doubao narration and local audio
+
+On macOS, launch [Start Magpie with Doubao.command](Start%20Magpie%20with%20Doubao.command) using Node.js 24.2 or newer. Open **Settings → Narration → Doubao Account**. Enter the speech API key in the native macOS password window. Leave **Remember in macOS Keychain** checked to use it on future launches. The helper builds locally with Apple Command Line Tools on first use. Other platforms can supply `DOUBAO_SPEECH_API_KEY` to the server. A saved Keychain key takes priority over this environment variable. Cached audio plays without a key.
+
+**Test connection** asks for confirmation before making a fresh, potentially billable request. **Replace key** opens a blank secure field. **Remove key** asks for confirmation in macOS and leaves saved audio and shell configuration intact. The default Chinese voice is **Vivi 2.0 · 东北话**.
+
+Preview a short sample or choose a language and prepare selected narration. New samples and confirmed generation may incur charges. Playback never requests paid synthesis. **Saved Doubao audio first** falls back to embedded recordings and browser speech as needed. The local companion shares matching clips across lessons. Above 500 MB it removes the least recently used unpinned clips toward 300 MB. See [setup, privacy and cache controls in Chinese](docs/speech.md).
 
 ## Keyboard guide
 

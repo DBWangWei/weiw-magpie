@@ -1,6 +1,5 @@
-
 /* Give the timer its own space next to the lesson title. */
-header .brand{flex:none;white-space:nowrap}
+
 header .utilities{flex:1 0 auto}
 header .modes{margin-left:auto}
 header{gap:clamp(9px,1.2vw,24px)}
@@ -11,7 +10,6 @@ header #settings svg{width:21px;height:21px}
  header .utilities{gap:2px}
  header .utilities button{padding-inline:8px}
  header .utilities .paneTools button{padding-inline:6px}
- header .brand{font-size:22px;gap:10px}
 }
 @media(max-width:1330px){
  header #theme span,header #outline span{display:none}
@@ -21,8 +19,6 @@ header #settings svg{width:21px;height:21px}
 @media(max-width:1160px){
  header .modes span{display:none}
  header .modes button{padding:8px}
- header .brand{font-size:20px;gap:7px}
- header .brand img{width:28px}
  header{gap:10px;padding-inline:12px}
 }
 @media(max-width:1015px){
@@ -30,12 +26,8 @@ header #settings svg{width:21px;height:21px}
  header .utilities button{padding:7px}
  header #keys,header #expand{display:none}
 }
-@media(max-width:853px){
- header .brand div{display:none}
- header .brand img{display:block}
-}
+
 @media(max-width:689px){
- header .brand{display:none}
  header{gap:6px;padding-inline:8px}
  header .utilities{gap:0}
  header .utilities button,header .modes button,header #outline{padding:6px}
@@ -43,9 +35,6 @@ header #settings svg{width:21px;height:21px}
 @media(max-width:579px){
  :root{--top:87px}
  body:not(.presenting) header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:1fr 1fr;gap:0 8px;padding:2px 10px 4px}
- header .brand{display:flex;min-width:0}
- header .brand div{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- header .brand img{display:none}
  header .utilities{grid-column:1/-1;justify-content:space-between;margin:0}
  header .modes{padding:2px}
  header .paneTools{margin-right:auto}
@@ -60,14 +49,12 @@ header #settings svg{width:21px;height:21px}
 }
 @media(max-width:366px){
  body:not(.presenting) header{padding-inline:6px}
- header .brand div{display:none}
- header .brand img{display:block}
  header .utilities .paneTools button{padding-inline:5px}
 }
-@media(max-width:579px) and (max-height:510px) and (orientation:landscape){
+@media(min-width:485px) and (max-width:579px) and (max-height:510px) and (orientation:landscape){
  :root{--top:45px}
  body:not(.presenting) header{display:flex;gap:5px;padding:0 6px}
- header .brand,.modes,#theme{display:none}
+ .modes,#theme{display:none}
  header .utilities{justify-content:flex-end}
  header .paneTools span span{display:none}
 }
@@ -79,12 +66,12 @@ article p .katex{display:inline-block;max-width:100%;vertical-align:middle;overf
 @container(min-width:500px){
  .byline .marginToggle span,.byline .myNotes span{display:inline}
 }
-/* Additional extensions get a scrollable strip without shifting pane controls. */
-#pluginBar:has(> [data-plugin]:not(:empty) ~ [data-plugin]:not(:empty) ~ [data-plugin]:not(:empty)){
+/* Let the three built-in tools size to their contents. Scroll the strip for extra tools. */
+#pluginBar:has(> :nth-child(4 of [data-plugin]:not(:empty))){
  max-width:clamp(245px,100vw - 1160px,410px);overflow-x:auto;scrollbar-width:thin
 }
 @media(max-width:800px){
- #pluginBar:has(> [data-plugin]:not(:empty) ~ [data-plugin]:not(:empty) ~ [data-plugin]:not(:empty)){max-width:210px}
+ #pluginBar:has(> :nth-child(4 of [data-plugin]:not(:empty))){max-width:210px}
 }
 #settingsDialog{width:min(652px,calc(100vw - 24px));max-width:none;height:min(680px,92dvh);max-height:96dvh;overflow:hidden;padding:0;background:var(--chrome)}
 #settingsDialog[open]{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto}

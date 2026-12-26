@@ -52,7 +52,7 @@ body.presenting.floating .activePage .prose{
   width:var(--fw);height:var(--fh);
   left:clamp(10px,var(--float-x,calc(100vw - var(--fw) - 18px)),100vw - var(--fw) - 10px);
   top:clamp(10px,var(--float-y,18px),100dvh - var(--fh) - var(--bottom) - 10px);
-  background:var(--paper);border:1px solid var(--edge);border-radius:14px;
+  background:var(--paper);border:var(--popup-border);border-radius:14px;
   box-shadow:0 14px 60px #0003,0 4px 12px #0002;overflow:hidden
 }
 .floatHead{display:var(--float-display,none);flex:none;align-items:center;gap:8px;
@@ -90,7 +90,7 @@ body.presenting.floating .activePage .prose{
 .future .userMark{background:color-mix(in srgb,var(--swatch) 22%,var(--paper));color:var(--mid);box-shadow:inset 0 -2px var(--swatch)}
 .talking .userMark{background:transparent;color:inherit;box-shadow:inset 0 -3px var(--swatch-line)}
 #inkTool{position:fixed;z-index:12;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;
-  border-radius:12px;padding:7px;background:var(--chrome);border:1px solid var(--line);box-shadow:0 5px 30px #0003}
+  border-radius:12px;padding:7px;background:var(--chrome);border:var(--popup-border);box-shadow:0 5px 30px #0003}
 .inkActions,#inkColors,#inkEditor>div{display:flex;align-items:center;gap:4px}
 #inkTool button{padding:7px;min-height:32px;font-size:13px;gap:5px}
 #inkColors{padding-right:7px;margin-right:2px;border-right:1px solid var(--line)}

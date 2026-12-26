@@ -1,0 +1,56 @@
+/* The logo remains a single keyboard target when space for the label runs out. */
+#aboutButton{flex:none;justify-self:start;padding:0;gap:10px;min-height:34px}
+#brandIcon{display:block;height:auto}
+.wordmark{font:600 23px/1 var(--serif);letter-spacing:-.04em;padding-top:5px}
+.aboutLabel{
+  display:flex;align-items:center;gap:5px;padding:3px 6px 3px 10px;
+  font-size:13px;font-weight:550;color:var(--mid);border-left:1px solid var(--line)
+}
+#aboutButton:hover .aboutLabel{color:var(--teal)}
+@media(max-width:1250px){
+  #brandIcon{width:32px}
+  #aboutButton{gap:7px}
+  .wordmark{font-size:20px}
+}
+@media(max-width:968px){
+  .wordmark{display:none}
+  .aboutLabel{padding-left:0;border:0}
+}
+@media(max-width:760px){
+  .aboutLabel{display:none}
+  #brandIcon{width:30px}
+}
+@media(min-width:420px) and (max-width:579px) and (min-height:511px){
+  .wordmark{display:inline}
+}
+
+#aboutDialog{
+  --inset:clamp(18px,4vw,30px);
+  padding:0;width:min(610px,100vw - 24px);max-width:none;max-height:92dvh;
+  overflow:auto;overscroll-behavior:contain;font:16px/1.6 var(--sans)
+}
+#aboutDialog .dialog-head{
+  position:sticky;top:0;background:var(--chrome);margin:0;
+  padding:22px var(--inset) 12px
+}
+.aboutLabelText{
+  color:var(--teal);font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase
+}
+#aboutHeading{font:600 30px/1.15 var(--serif);margin:5px 0 0;letter-spacing:-.035em}
+#aboutClose{flex:none;width:34px;height:34px;border-radius:50%;padding:0;border:1px solid var(--edge);color:var(--mid)}
+.aboutContent{padding:0 var(--inset) 24px}
+.about-icon{display:block;margin:0 auto 18px;width:clamp(96px,19dvh,160px);height:auto}
+.aboutContent p{margin:12px 0;overflow-wrap:anywhere}
+.aboutRepo a{color:var(--teal);font-weight:600;text-underline-offset:3px;user-select:text}
+.aboutCredits{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;
+  margin-top:20px;border-top:1px solid var(--line);padding-top:15px;
+  font-size:14px;color:var(--mid)
+}
+@media(max-width:500px),(max-height:620px){
+  #aboutDialog{font-size:15px}
+  #aboutDialog .dialog-head{padding-block:13px 8px}
+  #aboutHeading{font-size:25px}
+  .about-icon{width:96px;margin-bottom:10px}
+  .aboutContent{padding-bottom:16px}
+}
